@@ -694,3 +694,11 @@ em { font-style: italic; }
 .podium > div:nth-child(1) i { background: #cfd1db; }
 .podium > div:nth-child(3) i { background: #c98f62; }
 .fin .frame { filter: none; }
+
+/* Folkets dom: navnene blinker blødt, når der skal peges */
+.targets.pick .j:not(.sel):not(.hit) { animation: pickPulse 1.4s ease-in-out infinite; }
+.targets.pick .j:nth-child(2n) { animation-delay: .2s; }
+.targets.pick .j:nth-child(3n) { animation-delay: .4s; }
+@keyframes pickPulse { 50% { border-color: rgba(255,255,255,.7); box-shadow: 0 0 0 4px rgba(232,23,63,.25); } }
+/* ryddet op: ingen cirkel om svaret og ingen pile, så intet går over hinanden */
+.opt .circ, .rev .opt .circ, .dz.arrow { display: none !important; }

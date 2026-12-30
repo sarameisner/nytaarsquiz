@@ -74,11 +74,11 @@ window.QUIZ = {
     /* Rækkefølgen her er rækkefølgen i quizzen.
        round styrer kun udseendet: "dom" = Folkets dom (bonus), "cosmic" = kærlighedshoroskop, rich: true = Old Money-look */
     {
-      round: "stalking", type: "choice",
-      question: "Hvem af os lagde dette billede på Instagram sommeren 2015?",
-      options: ["Cecilie", "Sara", "Anna", "Mille"],
-      answer: "Sara", time: 20,
-      images: ["img/q1-sushi-2015.jpg"]
+      round: "stalking", type: "choice", time: 20,
+      question: "Hvem har delt dette på sin Facebook?",
+      options: ["Oliver", "Mille", "Holger", "Helene"],
+      images: ["img/q-mille-facebook.jpg"],
+      answer: "Mille"
     },
     {
       round: "stalking", type: "choice",
@@ -238,11 +238,11 @@ window.QUIZ = {
       revealText: "Vædderen er impulsiv og konkurrenceminded. Han har altid ret – lige indtil nogen finder telefonen frem."
     },
     {
-      round: "stalking", type: "choice", time: 20,
-      question: "Hvem har delt dette på sin Facebook?",
-      options: ["Oliver", "Mille", "Holger", "Helene"],
-      images: ["img/q-mille-facebook.jpg"],
-      answer: "Mille"
+      round: "stalking", type: "choice",
+      question: "Hvem af os lagde dette billede på Instagram sommeren 2015?",
+      options: ["Cecilie", "Sara", "Anna", "Mille"],
+      answer: "Sara", time: 20,
+      images: ["img/q1-sushi-2015.jpg"]
     },
     {
       round: "stalking", type: "text", time: 30,

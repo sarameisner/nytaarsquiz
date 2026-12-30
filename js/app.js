@@ -288,7 +288,7 @@
     } else if (s.kind === 'vote') {
       const done = (state.ml[qkey(s.q)] || []).length, pen = s.q.penalty ?? -1;
       mid = done ? B('undo', 'Fortryd dom', 'ghost') + next
-        : `${B('timer', timerLabel(), 'pink')}<span class="sep"></span>${B('doom', voteSel.size ? `Giv ${pen} point (${voteSel.size})` : 'Vælg flest stemmer', 'cherry', { dis: !voteSel.size })}<span class="sep"></span>${next}`;
+        : `${B('timer', timerLabel(), 'pink')}<span class="sep"></span>${B('doom', voteSel.size ? `Giv ${pen} point (${voteSel.size})` : 'Tryk på navnet med flest stemmer', 'cherry', { dis: !voteSel.size })}<span class="sep"></span>${next}`;
     } else if (s.kind === 'final') mid = B('winner', winnerShown ? 'Afslør igen' : 'Afslør vinderen', 'cherry');
     else mid = next;
     const home = first ? '' : B('home', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>', 'ghost icon', { title: 'Til forsiden (Home)' }) + '<span class="sep"></span>';
@@ -406,7 +406,7 @@
       sfx.horn();
       const b = document.createElement('div'); b.className = 'pegbig'; b.innerHTML = '<span>Peg nu!</span>';
       stage.appendChild(b);
-      setTimeout(() => { b.remove(); const m = $('#mid'); if (m && !(state.ml[qkey(cur().q)] || []).length) m.innerHTML = '<div class="peg">Peg nu!</div>'; }, 1900);
+      setTimeout(() => { b.remove(); const m = $('#mid'); if (m && !(state.ml[qkey(cur().q)] || []).length) m.innerHTML = '<div class="peg">Peg nu!</div>'; $('.targets')?.classList.add('pick'); }, 1900);
       return;
     }
     sfx.buzz();
