@@ -483,3 +483,12 @@ em { font-style: italic; }
 .lay-c .opts ~ .slot .plate.scandal { max-width: 940px; padding: 36px 44px 34px; }
 .lay-c .opts ~ .slot .plate.scandal .ans { font-size: 64px; }
 .lay-c .opts ~ .slot .plate.scandal .extra { font-size: 24px; }
+
+/* Tegneserie: store, lige billeder så teksten kan læses */
+.lay-b.comic .top { top: 130px; gap: 14px; }
+.lay-b.comic .qt { font-size: 56px; }
+.lay-b.comic.choice .media { left: 60px; right: 60px; top: 250px; bottom: 196px; gap: 28px; }
+.lay-b.comic .media .shot { margin-top: 0 !important; }
+.lay-b.comic .shot img { --r: 0deg !important; transform: none; padding: 8px; }
+.lay-b.comic.choice .side { bottom: 104px; }
+.lay-b.comic.choice .opt { min-height: 72px; }

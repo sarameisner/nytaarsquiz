@@ -131,7 +131,7 @@ window.QUIZ = {
       options: ["vivmik", "plastikbukser", "mikse123", "mikkelvive"],
       answer: "plastikbukser",
       time: 20,
-      images: ["img/i1-tegneserie-1.jpg", "img/i1-tegneserie-2.jpg"]
+      images: ["img/i1-tegneserie-1.jpg", "img/i1-tegneserie-2.jpg"], comic: true
     },
     {
       round: "stalking", type: "choice", time: 30,
