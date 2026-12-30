@@ -492,3 +492,11 @@ em { font-style: italic; }
 .lay-b.comic .shot img { --r: 0deg !important; transform: none; padding: 8px; }
 .lay-b.comic.choice .side { bottom: 104px; }
 .lay-b.comic.choice .opt { min-height: 72px; }
+
+/* Galleri: mange billeder på én række, 5 svarmuligheder */
+.lay-b.gallery.choice .media { left: 80px; right: 80px; top: 300px; bottom: 220px; gap: 22px; }
+.lay-b.gallery .media .shot { margin-top: 0 !important; }
+.lay-b.gallery .media .shot:nth-child(even) { margin-top: 40px !important; }
+.lay-b.gallery .shot img { padding: 8px 8px 12px; }
+.lay-b.gallery.choice .opts { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.lay-b.gallery.choice .opt { font-size: 24px; padding-left: 20px; padding-right: 14px; }

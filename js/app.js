@@ -33,7 +33,8 @@
   slides.push({ kind: 'final' });
   slides.forEach(s => {
     if (!s.q) return;
-    const same = Q.flat ? Q.questions.filter(x => x.type !== 'interlude' && (x.type === 'vote') === (s.q.type === 'vote')) : Q.questions.filter(x => x.round === s.q.round && x.type !== 'interlude');
+    const grp = x => x.type === 'vote' ? 'v' : x.round === 'bonus' ? 'm' : 'q';
+    const same = Q.flat ? Q.questions.filter(x => x.type !== 'interlude' && grp(x) === grp(s.q)) : Q.questions.filter(x => x.round === s.q.round && x.type !== 'interlude');
     s.n = same.indexOf(s.q) + 1; s.of = same.length;
   });
 
@@ -139,9 +140,9 @@
   const shot = (src, i, n, orig) => { const r = `--r:${n > 1 ? [-2, 1.5, -1, 2][i % 4] : -1}deg`; return `<figure class="shot popin" style="--i:${i + 2}"><img src="${esc(src)}" alt="Billede ${i + 1}" data-zoom="${esc(src)}" style="${r}">${orig ? `<img class="orig" src="${esc(orig)}" alt="Original ${i + 1}" data-zoom="${esc(orig)}" style="${r}">` : ''}<i class="tape"></i></figure>`; };
   function head(s) {
     const r = s.q.round && rounds[s.q.round];
-    return `<header class="folio in"><span class="mast">Nytårsquiz <i>${esc((Q.kicker || '').replace(/\D+/g, '') || '')}</i></span>${r && !Q.flat ? `<span class="sec">${esc(r.name)}</span>` : ''}<span class="pg">${s.n} <em>/ ${s.of}</em></span></header>${s.q.double ? '<span class="dbl">2× point</span>' : ''}`;
+    return `<header class="folio in"><span class="mast">Nytårsquiz <i>${esc((Q.kicker || '').replace(/\D+/g, '') || '')}</i></span>${r && !Q.flat ? `<span class="sec">${esc(r.name)}</span>` : ''}<span class="pg">${s.q.round === 'bonus' ? '<em>Bonusrunde</em>' : `${s.n} <em>/ ${s.of}</em>`}</span></header>${s.q.double ? '<span class="dbl">2× point</span>' : ''}`;
   }
-  const kick = (s, txt) => `<div class="kick in">${esc(txt || ('Spørgsmål ' + s.n))}</div>`;
+  const kick = (s, txt) => `<div class="kick in">${esc(txt || (s.q && s.q.round === 'bonus' ? 'Bonusrunde · Ekstra point' : 'Spørgsmål ' + s.n))}</div>`;
   const ital = t => esc(t).replace(/\begentlig\b/i, m => `<em>${m}</em>`);
   const isRev = q => !!state.rev[qkey(q)];
 
@@ -182,7 +183,7 @@
       const q = s.q, k = qkey(q);
       if (q.mystery && !state.mys[k]) return `<section class="mystery">
           <div class="big popin">${star('', '', 'gStarChrome')}<b>?</b></div>
-          <div class="kick in" style="--i:1">Hemmeligt spørgsmål</div>
+          <div class="kick in" style="--i:1">Bonusrunde · Ekstra point</div>
           <h2 class="in" style="--i:2">Mystery <em>question</em></h2>
           ${q.double ? '<span class="dbl">2× point</span>' : ''}
         </section>`;
@@ -206,7 +207,7 @@
       if (layout === 'a') return `${head(s)}${timerHtml}
         <section class="q lay-a r-${q.round || ''} ${q.rich ? 'r-rich' : ''} ${rev}" id="qv"><div class="media">${media}</div><div class="side">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2>${after}</div></section>`;
       if (layout === 'b') return `${head(s)}${timerHtml}
-        <section class="q lay-b r-${q.round || ''} ${q.rich ? 'r-rich' : ''} ${q.comic ? 'comic' : ''} ${q.type === 'choice' ? 'choice' : ''} ${rev}" id="qv"><div class="top">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2></div><div class="media">${media}</div>${q.type === 'choice' ? `<div class="side">${optHtml}</div>` : ''}${slot}</section>`;
+        <section class="q lay-b r-${q.round || ''} ${q.rich ? 'r-rich' : ''} ${q.comic ? 'comic' : ''} ${q.gallery ? 'gallery' : ''} ${q.type === 'choice' ? 'choice' : ''} ${rev}" id="qv"><div class="top">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2></div><div class="media">${media}</div>${q.type === 'choice' ? `<div class="side">${optHtml}</div>` : ''}${slot}</section>`;
       return `${head(s)}${timerHtml}
         <section class="q lay-c r-${q.round || ''} ${q.type === 'choice' ? 'choice' : 'write'} ${rev}" id="qv"><div class="top">${kick(s, q.round === 'cosmic' ? 'Spørgsmål ' + s.n + ' · Horoskop – svaret står i stjernetegnene' : '')}<h2 class="qt in ${q.question.length > 85 ? 'long' : ''}">${esc(q.question)}</h2>${q.round === 'cosmic' ? '<div class="zodiac in" style="--i:3" aria-hidden="true">♈︎ ♉︎ ♊︎ ♋︎ ♌︎ ♍︎ ♎︎ ♏︎ ♐︎ ♑︎ ♒︎ ♓︎</div>' : ''}</div><div class="side">${q.audio ? media : ''}${after}</div></section>`;
     },

@@ -84,7 +84,7 @@ window.QUIZ = {
       round: "stalking", type: "choice",
       question: "Hvem af os har lagt et Instagram-opslag op med denne billedtekst?",
       options: ["Anna", "Mille", "Helene", "Cecilie"],
-      answer: "Helene", time: 30,
+      answer: "Helene", time: 20,
       images: ["img/q2-billedtekst.jpg"]
     },
     {
@@ -216,6 +216,13 @@ window.QUIZ = {
       answer: "Tiki"
     },
     {
+      round: "stalking", type: "choice", time: 30, gallery: true,
+      question: "Hvem har været kærester i længst tid?",
+      options: ["Anna og Oliver", "Helene og Mikkel", "Sara og Carl", "Mille og Oliver", "Cecilie og Holger"],
+      images: ["img/q-kaerester-1.jpg", "img/q-kaerester-2.jpg", "img/q-kaerester-3.jpg", "img/q-kaerester-4.jpg", "img/q-kaerester-5.jpg", "img/q-kaerester-6.jpg"],
+      answer: "Cecilie og Holger"
+    },
+    {
       round: "guess", type: "choice", time: 20,
       question: "Hvor mange år er Carl ældre end Holger?",
       options: ["1 år", "2 år", "3 år", "4 år"],
@@ -257,9 +264,15 @@ window.QUIZ = {
     {
       round: "bonus", type: "choice", double: true, mystery: true,
       question: "Hvem har tegnet Carls tatovering?",
-      options: ["Han fandt den på Pinterest", "Ham selv", "Hans lillebror", "Holger", "Cecilie"],
-      answer: "Hans lillebror", time: 30,
+      options: ["Han fandt den på Pinterest", "Han fandt den bag på en morgenmadspakke", "Han fandt den i en børnebog", "Holger har tegnet den"],
+      answer: "Holger har tegnet den", time: 30,
       images: ["img/q4-tatovering.jpg"]
+    },
+    {
+      round: "bonus", type: "choice", double: true, time: 20,
+      question: "Hvem af pigerne var roomies på efterskolen?",
+      options: ["Anna og Helene", "Mille og Emma", "Johanne og Sara"],
+      answer: "Anna og Helene"
     }
 
     /* ---------- EKSEMPLER – kopiér og ret ----------
