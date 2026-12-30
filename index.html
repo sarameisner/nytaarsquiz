@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nytårsquiz</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="En nytårsquiz i 16:9 med nostalgisk 2000'er-magasinæstetik: serif-overskrifter, creme og pastel, billedudklip, kærlighedshoroskop, sladderafsløringer og en farverig hitliste. Quizmasteren styrer runder, nedtælling, dramatiske svarafsløringer, Folkets dom hvor alle peger, hold og animeret stilling, og en finale med podie og konfetti.">
+<link rel="preload" href="fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-serif-display-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="gStar" cx="35%" cy="30%" r="75%">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".35" stop-color="#ffd1ec"/>
+        <stop offset=".75" stop-color="#ff5fae"/>
+        <stop offset="1" stop-color="#c2126b"/>
+      </radialGradient>
+      <radialGradient id="gStarChrome" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".45" stop-color="#dfe3f2"/>
+        <stop offset=".55" stop-color="#8f93ad"/>
+        <stop offset=".8" stop-color="#eef0fa"/>
+        <stop offset="1" stop-color="#9da1bb"/>
+      </radialGradient>
+      <radialGradient id="gStarLime" cx="35%" cy="30%" r="75%">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".4" stop-color="#e9ffb0"/>
+        <stop offset="1" stop-color="#7fc400"/>
+      </radialGradient>
+      <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".2" stop-color="#ffb8de"/>
+        <stop offset=".4" stop-color="#7e8bd8"/>
+        <stop offset=".55" stop-color="#ffffff"/>
+        <stop offset=".72" stop-color="#d9ff7a"/>
+        <stop offset=".86" stop-color="#9ad9ff"/>
+        <stop offset="1" stop-color="#ff8fc8"/>
+      </linearGradient>
+      <linearGradient id="gTimer" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#c6ff3d"/>
+        <stop offset=".5" stop-color="#ff6fb5"/>
+        <stop offset="1" stop-color="#c9b3ff"/>
+      </linearGradient>
+      <radialGradient id="gHeart" cx="32%" cy="28%" r="80%">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".22" stop-color="#ffc2dc"/>
+        <stop offset=".6" stop-color="#ff3d7a"/>
+        <stop offset="1" stop-color="#b3093a"/>
+      </radialGradient>
+      <symbol id="heart" viewBox="0 0 100 92">
+        <path d="M50 88 C20 66 3 48 3 28 C3 13 14 3 28 3 C38 3 46 9 50 18 C54 9 62 3 72 3 C86 3 97 13 97 28 C97 48 80 66 50 88 Z" fill="url(#gHeart)"/>
+        <ellipse cx="27" cy="22" rx="11" ry="7" transform="rotate(-30 27 22)" fill="#fff" opacity=".85"/>
+        <circle cx="40" cy="15" r="3" fill="#fff" opacity=".8"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 100 100">
+        <path d="M50 2 C54 34 66 46 98 50 C66 54 54 66 50 98 C46 66 34 54 2 50 C34 46 46 34 50 2 Z" stroke="rgba(90,40,120,.35)" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M50 12 C52 34 58 42 70 46 C58 44 52 40 50 24 Z" fill="#fff" opacity=".85"/>
+        <circle cx="44" cy="44" r="5" fill="#fff" opacity=".9"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="stage">
+    <div id="bg" aria-hidden="true"></div>
+    <main id="screen" aria-live="polite"></main>
+    <canvas id="fx" width="1920" height="1080" aria-hidden="true"></canvas>
+    <div id="wipe" aria-hidden="true"></div>
+    <div id="overlay"></div>
+    <nav id="bar" aria-label="Quizmasterens knapper"></nav>
+  </div>
+  <div id="toast" role="status"></div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
