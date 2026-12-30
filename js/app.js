@@ -565,7 +565,7 @@
     board: () => overlay.querySelector('[data-ov=board]') ? closeOv() : board(),
     editboard: () => { editBoard = !editBoard; resetArm = false; board(false); },
     teams: teamsPanel, close: closeOv, full,
-    addteam: () => { const id = 't' + Date.now().toString(36); state.teams.push({ id, name: 'Hold ' + (state.teams.length + 1) }); save(); teamsPanel(); $$('.tl input').pop()?.select(); },
+    addteam: () => { const id = 't' + Date.now().toString(36); let n = 1; while (state.teams.some(t => t.name === 'Hold ' + n)) n++; state.teams.push({ id, name: 'Hold ' + n }); save(); teamsPanel(); $$('.tl input').pop()?.select(); },
     resetall: () => {
       if (!resetArm) { resetArm = true; return teamsPanel(); }
       const f = fresh(); Object.assign(state, { teams: f.teams, teamOf: f.teamOf, awards: {}, ml: {}, adjust: {}, rev: {}, mys: {}, lastBreak: -1 });
