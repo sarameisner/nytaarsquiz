@@ -453,3 +453,17 @@ em { font-style: italic; }
 .breaking .hd { font: 400 260px/.9 var(--serif); letter-spacing: -.03em; animation: slam .55s .15s var(--spring) both; }
 .breaking .hd em { color: #fff35c; }
 .breaking .sub { font: 700 22px/1 var(--text); letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.8); animation: rise .5s .5s both; }
+
+/* Forside: collage af billeder */
+.start .collage .frame { padding: 10px 10px 14px; }
+.start .collage .frame::before { width: 90px; margin-left: -45px; height: 26px; top: -12px; }
+.start .c1 { left: 1130px; top: 115px; width: 285px; height: 380px; --r: -5deg; }
+.start .c3 { left: 1445px; top: 90px; width: 300px; height: 330px; --r: 4deg; }
+.start .c8 { left: 1735px; top: 140px; width: 170px; height: 303px; --r: 8deg; }
+.start .c4 { left: 1125px; top: 520px; width: 250px; height: 320px; --r: 4deg; }
+.start .c5 { left: 1395px; top: 455px; width: 240px; height: 308px; --r: -4deg; }
+.start .c6 { left: 1660px; top: 480px; width: 230px; height: 291px; --r: 6deg; }
+.start .c2 { left: 1160px; top: 770px; width: 195px; height: 260px; --r: -6deg; }
+.start .c7 { left: 1400px; top: 790px; width: 380px; height: 214px; --r: 3deg; }
+.start .masthead { font-size: 196px; }
+.start .c8 { left: 1715px; top: 150px; width: 160px; height: 285px; }

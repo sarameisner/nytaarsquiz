@@ -12,7 +12,8 @@
   const PASTEL = ['#ffd3ea', '#c9b3ff', '#a8e6ff', '#e6ffb3', '#ffe0b8', '#ffc2cf'];
   const stage = $('#stage'), screen = $('#screen'), overlay = $('#overlay'), bar = $('#bar'), wipe = $('#wipe');
   const KEY = 'nytaarsquiz-v5';
-  const qkey = q => q.id || q.question;
+  // Unik nøgle pr. spørgsmål (to spørgsmål kan have samme tekst)
+  const qkey = q => q.id || ('q' + Q.questions.indexOf(q) + ':' + q.question);
   const heart = (cls = '', style = '') => `<svg class="heart ${cls}" style="${style}" viewBox="0 0 100 92" aria-hidden="true"><use href="#heart"/></svg>`;
   const star = (cls = '', style = '', fill = 'gStar') => `<svg class="star ${cls}" style="${style}" viewBox="0 0 100 100" aria-hidden="true"><use href="#star" fill="url(#${fill})"/></svg>`;
 
@@ -149,17 +150,15 @@
      ========================================================= */
   const views = {
     start: () => `<section class="start">
-        <div class="issue in"><span>Nr. 1</span><span>Nytår 2026</span></div>
         <div class="left">
           <h1 class="masthead popin">Nytårs<em>quiz</em></h1>
           <p class="coverline in" style="--i:2">${ital(Q.title)}</p>
           <p class="with in" style="--i:3"><b>Med</b> ${entities().map(e => esc(e.name)).join(' <i>·</i> ')}</p>
           <button class="j cherry lg go in" style="--i:4" data-act="next">Start quizzen <span aria-hidden="true">→</span></button>
         </div>
-        ${frames([0, 5, 9])}
-        <div class="sticker in" style="--i:6"><small>Ekstra</small>Kærligheds&shy;horoskop</div>
-        ${heart('popin', 'left:1160px;top:820px;--s:120px;--r:-14deg;--i:7')}
-        ${star('popin', 'left:1780px;top:70px;--s:80px;--r:12deg;--i:8', 'gStarChrome')}
+        ${(Q.coverPhotos || []).length ? `<div class="collage">${Q.coverPhotos.map((src, j) => `<div class="frame c${j + 1} popin" style="--i:${j + 2}"><img src="${esc(src)}" alt="" decoding="async"></div>`).join('')}</div>` : frames([0, 5, 9])}
+        ${heart('popin', 'left:1790px;top:770px;--s:100px;--r:-14deg;--i:10')}
+        ${star('popin', 'left:1850px;top:40px;--s:60px;--r:12deg;--i:11', 'gStarChrome')}
       </section>`,
 
     round: s => {
@@ -310,7 +309,7 @@
     busy = true; overlay.innerHTML = ''; stage.querySelector('.doom')?.remove();
     stopTimer(); sfx.whoosh();
     wipe.classList.remove('run'); void wipe.offsetWidth; wipe.classList.add('run');
-    setTimeout(() => { state.slide = i; render(); if (Q.flat && slides[i].kind === 'vote' && i > (state.lastBreak ?? -1)) breaking(i); }, 280);
+    setTimeout(() => { state.slide = i; const ns = slides[i]; if (ns.q) delete state.rev[qkey(ns.q)]; render(); if (Q.flat && slides[i].kind === 'vote' && i > (state.lastBreak ?? -1)) breaking(i); }, 280);
     setTimeout(() => { busy = false; }, 560);
   }
   // En lille, uventet afbrydelse før hver bonus med Folkets dom
@@ -599,6 +598,7 @@
   const saved = load();
   state = Object.assign(fresh(), saved && typeof saved === 'object' ? saved : {});
   if (!(state.slide >= 0 && state.slide < slides.length)) state.slide = 0;
+  state.rev = {}; // svar er altid skjult, når siden åbnes
   if (!Array.isArray(state.teams) || !state.teams.length) { const f = fresh(); state.teams = f.teams; state.teamOf = Object.assign(f.teamOf, state.teamOf || {}); }
   fit();
   (document.fonts?.ready || Promise.resolve()).then(() => render());

@@ -18,7 +18,13 @@ window.QUIZ = {
   // Eksempel: teams: [{ name: "Hold Glitter", members: ["Sara", "Oliver"] }, ...]
   teams: [{ name: "Hold 1", members: [] }, { name: "Hold 2", members: [] }, { name: "Hold 3", members: [] }],
 
-  // Billeder til pynt på startskærmen og i finalen
+  // Collage på forsiden
+  coverPhotos: [
+    "img/forside-1.jpg", "img/forside-2.jpg", "img/forside-3.jpg", "img/forside-4.jpg",
+    "img/forside-5.jpg", "img/forside-6.jpg", "img/forside-7.jpg", "img/forside-8.jpg"
+  ],
+
+  // Billeder til pynt i runde-introer og i finalen
   photos: [
     "img/foto-01.jpg", "img/foto-02.jpg", "img/foto-03.jpg", "img/foto-04.jpg",
     "img/foto-05.jpg", "img/foto-06.jpg", "img/foto-07.jpg", "img/foto-08.jpg",
