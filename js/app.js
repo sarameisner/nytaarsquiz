@@ -135,7 +135,7 @@
   const frames = idx => (Q.photos || []).length ? idx.map((i, j) => `<div class="frame f${j + 1} popin" style="--i:${j + 2}"><img src="${esc(photo(i))}" alt="" decoding="async"></div>`).join('') : '';
   const timerHtml = `<div class="timer" id="timer"><svg viewBox="0 0 164 164"><circle class="bg" cx="82" cy="82" r="66"/><circle class="fg" id="ring" cx="82" cy="82" r="66" pathLength="1"/></svg><div class="num" id="num"></div></div>`;
   const answers = q => [].concat(q.answer ?? []).map(norm).filter(Boolean);
-  const shot = (src, i, n) => `<figure class="shot popin" style="--i:${i + 2}"><img src="${esc(src)}" alt="Billede ${i + 1}" data-zoom="${esc(src)}" style="--r:${n > 1 ? [-2, 1.5, -1, 2][i % 4] : -1}deg"><i class="tape"></i></figure>`;
+  const shot = (src, i, n, orig) => { const r = `--r:${n > 1 ? [-2, 1.5, -1, 2][i % 4] : -1}deg`; return `<figure class="shot popin" style="--i:${i + 2}"><img src="${esc(src)}" alt="Billede ${i + 1}" data-zoom="${esc(src)}" style="${r}">${orig ? `<img class="orig" src="${esc(orig)}" alt="Original ${i + 1}" data-zoom="${esc(orig)}" style="${r}">` : ''}<i class="tape"></i></figure>`; };
   function head(s) {
     const r = s.q.round && rounds[s.q.round];
     return `<header class="folio in"><span class="mast">Nytårsquiz <i>${esc((Q.kicker || '').replace(/\D+/g, '') || '')}</i></span>${r ? `<span class="sec">${esc(r.name)}</span>` : ''}<span class="pg">${s.n} <em>/ ${s.of}</em></span></header>${s.q.double ? '<span class="dbl">2× point</span>' : ''}`;
@@ -174,8 +174,8 @@
           ${r.tagline ? `<p class="tag in" style="--i:2">${esc(r.tagline)}</p>` : ''}
           ${(r.rules || []).length ? `<ol class="rules">${r.rules.map((x, i) => `<li class="in" style="--i:${i + 4}">${esc(x)}</li>`).join('')}</ol>` : ''}
         </div>
-        ${st === 'dom' ? '<div class="excl popin" style="--i:5">Eksklusivt</div>' : st === 'cosmic' ? '<div class="moon popin" style="--i:5">☾</div>' : frames([s.no * 2 + 1])}
-        ${st === 'cosmic' ? star('popin', 'left:1500px;top:180px;--s:90px;--r:10deg;--i:6', 'gStarChrome') : st === 'dom' ? '' : heart('popin', 'left:1690px;top:700px;--s:110px;--r:12deg;--i:6')}
+        ${st === 'dom' ? '<div class="excl popin" style="--i:5">Eksklusivt</div>' : st === 'cosmic' ? '<div class="moon popin" style="--i:5">☾</div>' : st === 'rich' ? '<div class="coin popin" style="--i:5"><b>$</b><small>Old money · Big money</small></div><div class="seal popin" style="--i:7">Members<br><em>only</em></div>' : frames([s.no * 2 + 1])}
+        ${st === 'cosmic' ? star('popin', 'left:1500px;top:180px;--s:90px;--r:10deg;--i:6', 'gStarChrome') : st === 'dom' ? '' : st === 'rich' ? star('popin', 'left:1720px;top:200px;--s:80px;--r:10deg;--i:6', 'gStarChrome') : heart('popin', 'left:1690px;top:700px;--s:110px;--r:12deg;--i:6')}
       </section>`;
     },
 
@@ -202,7 +202,7 @@
       let media = '';
       if (q.video) media = `<figure class="shot popin"><video class="vid" src="${esc(q.video)}" controls playsinline preload="metadata"></video></figure>`;
       else if (q.audio) media = `<div class="audio popin" id="aud"><div class="wave">${Array.from({ length: 14 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div><button class="j lav xl" data-act="play">Afspil lyd</button><audio src="${esc(q.audio)}" preload="auto"></audio></div>`;
-      else media = imgs.map((src, i) => shot(src, i, imgs.length)).join('');
+      else media = imgs.map((src, i) => shot(src, i, imgs.length, (q.revealImages || [])[i])).join('');
       const layout = (imgs.length === 1 && !q.video) ? 'a' : (imgs.length > 1 || q.video) ? 'b' : 'c';
       if (layout === 'a') return `${head(s)}${timerHtml}
         <section class="q lay-a r-${q.round || ''} ${rev}" id="qv"><div class="media">${media}</div><div class="side">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2>${after}</div></section>`;
@@ -269,7 +269,7 @@
         : `${B('timer', timerLabel(), 'pink')}<span class="sep"></span>${B('doom', voteSel.size ? `Giv ${pen} point (${voteSel.size})` : 'Vælg flest stemmer', 'cherry', { dis: !voteSel.size })}<span class="sep"></span>${next}`;
     } else if (s.kind === 'final') mid = B('winner', winnerShown ? 'Afslør igen' : 'Afslør vinderen', 'cherry');
     else mid = next;
-    const home = first ? '' : B('home', '⌂ Forside', 'ghost', { title: 'Til forsiden (Home)' }) + '<span class="sep"></span>';
+    const home = first ? '' : B('home', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>', 'ghost icon', { title: 'Til forsiden (Home)' }) + '<span class="sep"></span>';
     bar.innerHTML = `<div class="tray">${home}${back}${mid}<span class="sep"></span>${board}</div>`;
   }
 
@@ -282,6 +282,7 @@
     stopTimer(); confetti.stop(); winnerShown = false; voteSel = new Set();
     stage.classList.toggle('dom', s.kind === 'vote' || (s.kind === 'round' && s.r.style === 'dom'));
     const rid = s.r?.id || s.q?.round;
+    stage.classList.toggle('rich', (s.kind === 'round' && s.r.style === 'rich') || (s.kind === 'q' && (Q.rounds || []).some(r => r.id === rid && r.style === 'rich')));
     stage.classList.toggle('cosmic', (s.kind === 'round' && s.r.style === 'cosmic') || (s.kind === 'q' && (Q.rounds || []).some(r => r.id === rid && r.style === 'cosmic')));
     screen.innerHTML = views[s.kind](s);
     if (s.kind === 'q' && !(s.q.mystery && !state.mys[qkey(s.q)])) { setTimer(s.q.time ?? Q.defaultTime ?? 30); fillSlot(false); }
@@ -301,7 +302,7 @@
     setTimeout(() => { img.src = base + '?r=' + Date.now(); }, 400 * (n + 1));
   }, true);
   function placeTape() {
-    $$('.shot img').forEach(img => { const t = img.nextElementSibling; if (!t) return; const f = () => { t.style.top = (img.offsetTop - 14) + 'px'; t.style.left = (img.offsetLeft + img.offsetWidth / 2) + 'px'; t.style.opacity = 1; }; img.complete && img.naturalWidth ? f() : img.addEventListener('load', f, { once: true }); });
+    $$('.shot img:not(.orig)').forEach(img => { const t = img.parentElement.querySelector('.tape'), o = img.parentElement.querySelector('.orig'); if (!t) return; const f = () => { t.style.top = (img.offsetTop - 14) + 'px'; t.style.left = (img.offsetLeft + img.offsetWidth / 2) + 'px'; t.style.opacity = 1; if (o) Object.assign(o.style, { top: img.offsetTop + 'px', left: img.offsetLeft + 'px', width: img.offsetWidth + 'px', height: img.offsetHeight + 'px' }); }; img.complete && img.naturalWidth ? f() : img.addEventListener('load', f, { once: true }); });
   }
   function go(i) {
     i = Math.max(0, Math.min(slides.length - 1, i));
@@ -383,7 +384,7 @@
     }
     if (!rev) { slot.innerHTML = q.type === 'text' ? '<span class="chip hint in" style="--i:4">Skriv jeres svar ned</span>' : ''; return; }
     slot.innerHTML = ans.length
-      ? `<div class="plate">${heart('ph')}<span class="label">Svaret er</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>`
+      ? q.round === 'rich' ? `<div class="plate rich"><span class="stamp">$$$</span><span class="label">Det er selvfølgelig</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>` : `<div class="plate">${heart('ph')}<span class="label">Svaret er</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>`
       : `<div class="plate unknown"><span class="label">Facit</span><span class="extra">Quizmasteren afgør svaret</span></div>`;
     if (fx && ans.length) setTimeout(() => confetti.at(slot.querySelector('.plate'), 80), 250);
   }

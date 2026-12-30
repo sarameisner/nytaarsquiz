@@ -38,6 +38,7 @@ window.QUIZ = {
     { id: "dom", name: "Folkets dom", tagline: "Most Likely To", style: "dom",
       rules: ["Læs spørgsmålet", "Nedtælling", "PEG NU!", "Flest stemmer = −1 point til holdet"] },
     { id: "cosmic", name: "Cosmic Confessions", tagline: "Stjernerne afslører os", style: "cosmic" },
+    { id: "rich", name: "Who's that rich boy?", tagline: "Drengene i deres Old Money-æra", style: "rich" },
     { id: "bonus", name: "Bonus", tagline: "Dobbeltpoint på spil" }
   ],
 
@@ -149,6 +150,21 @@ window.QUIZ = {
       answer: "Mille og Oliver",
       headline: "TILFÆLDE?",
       revealText: "Begge er fisk og har fødselsdag samme dag. Samme kærlighedshoroskop hver eneste dag. Stjernerne siger: Det er skæbnen."
+    },
+
+    /* ---------- WHO'S THAT RICH BOY? ----------
+       images: billedet med skjult ansigt · revealImages: originalen, der vises ved afsløring */
+    {
+      round: "rich", type: "text", time: 20,
+      question: "Hvem er denne charmerende young rich guy?",
+      images: ["img/r1-skjult.jpg"], revealImages: ["img/r1-original.jpg"],
+      answer: "Holger"
+    },
+    {
+      round: "rich", type: "text", time: 20,
+      question: "Hvem er denne charmerende young rich guy?",
+      images: ["img/r2-skjult.jpg"], revealImages: ["img/r2-original.jpg"],
+      answer: "Oliver"
     },
 
     /* ---------- BONUS ---------- */

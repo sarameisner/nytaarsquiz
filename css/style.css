@@ -416,3 +416,27 @@ em { font-style: italic; }
 .lay-b > .slot { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
 .lay-b > .slot .hint { position: absolute; right: var(--m); top: 270px; }
 .lay-b > .slot .plate { position: absolute; right: var(--m); bottom: 120px; pointer-events: auto; }
+
+/* ---------- Who's that rich boy? – ironisk Old Money-feature ---------- */
+#stage.rich #bg { background: #fbf7ef; }
+#stage.rich #bg::before { opacity: 1; background:
+    radial-gradient(40% 50% at 100% 0%, rgba(255, 211, 234, .6), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='20' y='60' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23e8173f' fill-opacity='.06'%3E%24%3C/text%3E%3Ctext x='90' y='130' font-family='Georgia,serif' font-style='italic' font-size='28' fill='%232a1526' fill-opacity='.05'%3E%24%3C/text%3E%3C/svg%3E"); }
+.round.rich h2 em { color: var(--cherry); }
+.round .coin { position: absolute; left: 1330px; top: 230px; width: 440px; height: 440px; border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 6px; color: #fff;
+  background: radial-gradient(circle at 32% 28%, #fff 0, #e9ecf5 18%, #b7bccf 45%, #7c8199 62%, #d9dcea 80%, #fff 100%);
+  box-shadow: inset 0 0 0 14px rgba(255,255,255,.55), inset 0 0 0 18px rgba(42,21,38,.12), 0 30px 70px rgba(42, 21, 38, .25); }
+.round .coin b { font: italic 400 280px/1 var(--serif); color: var(--ink); text-shadow: 0 2px 0 #fff, 0 -2px 0 rgba(42,21,38,.25); margin-top: -20px; }
+.round .coin small { font: 700 16px/1 var(--text); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+.round .seal { position: absolute; left: 1640px; top: 620px; width: 170px; height: 170px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--cherry); color: #fff; font: 700 18px/1.1 var(--text); letter-spacing: .2em; text-transform: uppercase; transform: rotate(-12deg); --r: -12deg; box-shadow: inset 0 0 0 6px var(--cherry), inset 0 0 0 8px rgba(255,255,255,.6), 0 12px 26px rgba(232, 23, 63, .3); }
+.round .seal em { font: italic 400 44px/1 var(--serif); letter-spacing: 0; text-transform: none; }
+.r-rich .kick { color: var(--ink); }
+.r-rich .kick::after { content: "$ $ $"; color: var(--cherry); letter-spacing: .3em; }
+.r-rich .qt em, .r-rich .qt { color: var(--ink); }
+.r-rich .media::after { content: "◦  Værdi: uvurderlig"; position: absolute; left: 50px; bottom: 70px; z-index: 4; padding: 14px 22px 14px 34px; background: #fff; color: var(--ink); font: italic 400 28px/1 var(--serif); border: 1.5px solid var(--ink); border-radius: 6px 30px 30px 6px; transform: rotate(-8deg); box-shadow: 0 10px 20px rgba(42,21,38,.15); }
+.shot .orig { position: absolute; opacity: 0; object-fit: cover; transition: opacity .8s var(--ease), filter .8s; filter: brightness(1.6) saturate(.4); z-index: 1; }
+.rev .shot .orig { opacity: 1; filter: none; }
+.plate.rich { border-top-color: var(--ink); }
+.plate.rich .label { color: var(--ink); }
+.plate.rich .ans { font-style: italic; color: var(--cherry); }
+.plate.rich .stamp { position: absolute; top: -30px; right: -22px; padding: 10px 18px; font: italic 400 40px/1 var(--serif); color: #253800; background: var(--lime); border-radius: 999px; transform: rotate(10deg); --r: 10deg; box-shadow: 0 8px 18px rgba(60,90,0,.25); animation: slam .5s .25s var(--spring) both; }
