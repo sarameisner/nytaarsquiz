@@ -126,7 +126,7 @@ window.QUIZ = {
     },
     {
       round: "guess", type: "choice", time: 20,
-      question: "Hvem er dette?",
+      question: "Hvem er dette?", look: "snap",
       options: ["Anna", "Cecilie", "Mille", "Sara"],
       images: ["img/q-mille-snap.png"],
       answer: "Mille"
@@ -272,7 +272,8 @@ window.QUIZ = {
       round: "bonus", type: "choice", double: true, time: 20,
       question: "Hvem af pigerne var roomies på efterskolen?",
       options: ["Anna og Helene", "Mille og Emma", "Johanne og Sara"],
-      answer: "Anna og Helene"
+      answer: "Anna og Helene",
+      images: ["img/q-roomies-1.jpg", "img/q-roomies-2.jpg"]
     }
 
     /* ---------- EKSEMPLER – kopiér og ret ----------

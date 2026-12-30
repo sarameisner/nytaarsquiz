@@ -15,6 +15,25 @@
   // Unik nøgle pr. spørgsmål (to spørgsmål kan have samme tekst)
   const qkey = q => q.id || ('q' + Q.questions.indexOf(q) + ':' + q.question);
   const heart = (cls = '', style = '') => `<svg class="heart ${cls}" style="${style}" viewBox="0 0 100 92" aria-hidden="true"><use href="#heart"/></svg>`;
+  /* ---- visuelt løft: highlighter, pile, stickers ---- */
+  const hl = (t, i = 0) => esc(t).replace(/([^\s]+?)([?!.]*)$/, (m, w, p) => `<mark class="hl c${i % 3}">${w}</mark>${p}`);
+  const letters = t => esc(t).split(' ').map((w, wi, arr) => `<span class="w">${[...w].map((c, ci) => `<i style="--k:${wi * 4 + ci}">${c}</i>`).join('')}</span>`).join(' ');
+  const lookOf = q => q.look || (/instagram/i.test(q.question) ? 'insta' : /facebook/i.test(q.question) ? 'fb' : q.rich ? 'rich' : q.round === 'cosmic' ? 'cosmic' : '');
+  const ARROWS = [
+    'M10 60 C 60 10, 140 10, 190 50 M190 50 l-28 -4 M190 50 l-10 -26',
+    'M12 70 C 70 100, 150 86, 190 24 M190 24 l-26 8 M190 24 l0 27',
+    'M20 12 C 30 70, 100 100, 180 88 M180 88 l-24 -14 M180 88 l-26 12'
+  ];
+  const arrow = (cls, n) => `<svg class="dz arrow ${cls}" viewBox="0 0 200 110" aria-hidden="true"><path d="${ARROWS[n % 3]}" pathLength="1"/></svg>`;
+  const PIN = {
+    insta: '<i class="pin pin-insta"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.7 2.7 5 6.3 5c2.2 0 3.4 1.3 4.1 2.4h3.2C14.3 6.3 15.5 5 17.7 5c3.6 0 5.4 3.7 3.9 6.9C19.5 16.4 12 21 12 21z" fill="#fff"/></svg></i>',
+    fb: '<i class="pin pin-fb"><svg viewBox="0 0 24 24"><path d="M7 21H4V10h3zm2 0V10l4.6-7c1.5 0 2.4 1.1 2 2.6L14.8 9H20a2 2 0 0 1 2 2.3l-1.3 7.6A2.5 2.5 0 0 1 18.3 21z" fill="#fff"/></svg></i>',
+    snap: '<i class="pin pin-snap"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#1a1a1a"/></svg></i>',
+    rich: '<i class="pin pin-rich">$</i>',
+    holo: '<i class="pin pin-holo"><svg viewBox="0 0 100 100"><use href="#star" fill="url(#gLav)"/></svg></i>'
+  };
+  // skiftevis spejlvendt komposition for spørgsmål med ét billede
+  const FLIP = new Map(); { let n = 0; Q.questions.forEach(q => { if ((q.images || []).length === 1 && !q.video && !q.mystery && !q.double && q.type !== 'vote') FLIP.set(q, n++ % 2 === 1); }); }
   const star = (cls = '', style = '', fill = 'gStar') => `<svg class="star ${cls}" style="${style}" viewBox="0 0 100 100" aria-hidden="true"><use href="#star" fill="url(#${fill})"/></svg>`;
 
   /* =========================================================
@@ -196,7 +215,7 @@
         </section>`;
       const opts = q.type === 'choice' ? (q.options || []) : [];
       const ans = answers(q);
-      const optHtml = `<div class="opts">${opts.map((o, i) => `<div class="opt ${ans.includes(norm(o)) ? 'yes' : 'no'} in" style="--i:${i + 3};--c:${PASTEL[i % PASTEL.length]}"><span class="let">${'ABCDEFGH'[i]}</span><span>${esc(o)}</span><span class="ok">Rigtigt!</span></div>`).join('')}</div>`;
+      const optHtml = `<div class="opts">${opts.map((o, i) => `<div class="opt ${ans.includes(norm(o)) ? 'yes' : 'no'} in" style="--i:${i + 3};--c:${PASTEL[i % PASTEL.length]}"><span class="let">${'ABCDEFGH'[i]}</span><span>${esc(o)}</span><span class="ok">Rigtigt!</span>${ans.includes(norm(o)) ? '<svg class="circ" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M150 6 C 260 4, 296 30, 292 52 C 288 80, 220 96, 140 94 C 60 92, 6 78, 8 50 C 10 24, 70 8, 168 10" pathLength="1"/></svg>' : ''}</div>`).join('')}</div>`;
       const slot = `<div class="slot" id="slot"></div>`;
       const after = q.type === 'choice' ? optHtml + slot : slot;
       let media = '';
@@ -204,12 +223,14 @@
       else if (q.audio) media = `<div class="audio popin" id="aud"><div class="wave">${Array.from({ length: 14 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div><button class="j lav xl" data-act="play">Afspil lyd</button><audio src="${esc(q.audio)}" preload="auto"></audio></div>`;
       else media = imgs.map((src, i) => shot(src, i, imgs.length, (q.revealImages || [])[i])).join('');
       const layout = (imgs.length === 1 && !q.video) ? 'a' : (imgs.length > 1 || q.video) ? 'b' : 'c';
+      const look = lookOf(q), flip = FLIP.get(q) ? 'flip' : '', lk = look ? 'look-' + look : '';
+      const dz = layout === 'a' && s.n % 3 === 1 && !q.double ? arrow(flip ? 'r' : 'l', s.n) : layout === 'c' ? `${star('holo h1', '', 'gLav')}${star('holo h2', '', 'gLav')}` : '';
       if (layout === 'a') return `${head(s)}${timerHtml}
-        <section class="q lay-a r-${q.round || ''} ${q.rich ? 'r-rich' : ''} ${rev}" id="qv"><div class="media">${media}</div><div class="side">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2>${after}</div></section>`;
+        <section class="q lay-a r-${q.round || ''} ${q.rich ? 'r-rich' : ''} ${lk} ${flip} ${rev}" id="qv"><div class="media">${media}</div><div class="side">${kick(s)}<h2 class="qt in">${hl(q.question, s.n)}</h2>${after}</div>${dz}</section>`;
       if (layout === 'b') return `${head(s)}${timerHtml}
-        <section class="q lay-b r-${q.round || ''} ${q.rich ? 'r-rich' : ''} ${q.comic ? 'comic' : ''} ${q.gallery ? 'gallery' : ''} ${q.type === 'choice' ? 'choice' : ''} ${rev}" id="qv"><div class="top">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2></div><div class="media">${media}</div>${q.type === 'choice' ? `<div class="side">${optHtml}</div>` : ''}${slot}</section>`;
+        <section class="q lay-b r-${q.round || ''} ${q.rich ? 'r-rich' : ''} ${q.comic ? 'comic' : ''} ${q.gallery ? 'gallery' : ''} ${lk} ${q.type === 'choice' ? 'choice' : ''} ${rev}" id="qv"><div class="top">${kick(s)}<h2 class="qt in">${hl(q.question, s.n)}</h2></div><div class="media">${media}</div>${q.type === 'choice' ? `<div class="side">${optHtml}</div>` : ''}${slot}</section>`;
       return `${head(s)}${timerHtml}
-        <section class="q lay-c r-${q.round || ''} ${q.type === 'choice' ? 'choice' : 'write'} ${rev}" id="qv"><div class="top">${kick(s, q.round === 'cosmic' ? 'Spørgsmål ' + s.n + ' · Horoskop – svaret står i stjernetegnene' : '')}<h2 class="qt in ${q.question.length > 85 ? 'long' : ''}">${esc(q.question)}</h2>${q.round === 'cosmic' ? '<div class="zodiac in" style="--i:3" aria-hidden="true">♈︎ ♉︎ ♊︎ ♋︎ ♌︎ ♍︎ ♎︎ ♏︎ ♐︎ ♑︎ ♒︎ ♓︎</div>' : ''}</div><div class="side">${q.audio ? media : ''}${after}</div></section>`;
+        <section class="q lay-c r-${q.round || ''} ${lk} ${q.type === 'choice' ? 'choice' : 'write'} ${rev}" id="qv">${dz}<div class="top">${kick(s, q.round === 'cosmic' ? 'Spørgsmål ' + s.n + ' · Horoskop – svaret står i stjernetegnene' : '')}<h2 class="qt in ${q.question.length > 85 ? 'long' : ''}">${hl(q.question, s.n)}</h2>${q.round === 'cosmic' ? '<div class="zodiac in" style="--i:3" aria-hidden="true">♈︎ ♉︎ ♊︎ ♋︎ ♌︎ ♍︎ ♎︎ ♏︎ ♐︎ ♑︎ ♒︎ ♓︎</div>' : ''}</div><div class="side">${q.audio ? media : ''}${after}</div></section>`;
     },
 
     inter: s => {
@@ -239,7 +260,8 @@
 
     final: () => `<section class="fin" id="fin">
         ${frames([1, 6, 2, 9])}
-        <div class="kick in">Pointene er talt op</div>
+        <div class="beams" aria-hidden="true"><i></i><i></i></div>
+        <div class="kick in">Nytårsquizzens awards · Pointene er talt op</div>
         <h2 class="in" style="--i:1">Og vinderen <em>er …</em></h2>
         <button class="j cherry lg in" style="--i:3" data-act="winner">Afslør vinderen</button>
       </section>`
@@ -283,6 +305,7 @@
     stage.classList.toggle('dom', s.kind === 'vote' || (s.kind === 'round' && s.r.style === 'dom'));
     const rid = s.r?.id || s.q?.round;
     stage.classList.toggle('rich', s.kind === 'q' && !!s.q.rich);
+    stage.classList.toggle('award', s.kind === 'final');
     stage.classList.toggle('cosmic', (s.kind === 'round' && s.r.style === 'cosmic') || (s.kind === 'q' && (Q.rounds || []).some(r => r.id === rid && r.style === 'cosmic')));
     screen.innerHTML = views[s.kind](s);
     if (s.kind === 'q' && !(s.q.mystery && !state.mys[qkey(s.q)])) { setTimer(s.q.time ?? Q.defaultTime ?? 30); fillSlot(false); }
@@ -302,7 +325,13 @@
     setTimeout(() => { img.src = base + '?r=' + Date.now(); }, 400 * (n + 1));
   }, true);
   function placeTape() {
-    $$('.shot img:not(.orig)').forEach(img => { const t = img.parentElement.querySelector('.tape'), o = img.parentElement.querySelector('.orig'); if (!t) return; const f = () => { t.style.top = (img.offsetTop - 14) + 'px'; t.style.left = (img.offsetLeft + img.offsetWidth / 2) + 'px'; t.style.opacity = 1; if (o) Object.assign(o.style, { top: img.offsetTop + 'px', left: img.offsetLeft + 'px', width: img.offsetWidth + 'px', height: img.offsetHeight + 'px' }); }; img.complete && img.naturalWidth ? f() : img.addEventListener('load', f, { once: true }); });
+    const s = cur();
+    if (s.kind === 'q' && s.q.type !== 'vote') {
+      const look = lookOf(s.q), fig = $('#qv .shot');
+      const key = PIN[look] ? look : (s.q.images || []).length === 1 && s.n % 3 === 2 ? 'holo' : '';
+      if (fig && key && !s.q.comic && !s.q.gallery && !fig.querySelector('.pin')) fig.insertAdjacentHTML('beforeend', PIN[key]);
+    }
+    $$('.shot img:not(.orig)').forEach(img => { const t = img.parentElement.querySelector('.tape'), o = img.parentElement.querySelector('.orig'), pin = img.parentElement.querySelector('.pin'); if (!t) return; const f = () => { if (pin) { pin.style.left = (img.closest('.flip') ? img.offsetLeft - 40 : img.offsetLeft + img.offsetWidth - 52) + 'px'; pin.style.top = (img.offsetTop - 44) + 'px'; pin.classList.add('on'); } t.style.top = (img.offsetTop - 14) + 'px'; t.style.left = (img.offsetLeft + img.offsetWidth / 2) + 'px'; t.style.opacity = 1; if (o) Object.assign(o.style, { top: img.offsetTop + 'px', left: img.offsetLeft + 'px', width: img.offsetWidth + 'px', height: img.offsetHeight + 'px' }); }; img.complete && img.naturalWidth ? f() : img.addEventListener('load', f, { once: true }); });
   }
   function go(i) {
     i = Math.max(0, Math.min(slides.length - 1, i));
@@ -392,7 +421,7 @@
     const s = cur(), q = s.q, slot = $('#slot'); if (!slot) return;
     const rev = isRev(q), ans = answers(q);
     $('#qv')?.classList.toggle('rev', rev);
-    const scandal = rev && q.headline && ans.length ? `<div class="plate scandal"><span class="stamp">${esc(q.headline)}</span><span class="label">Stjernerne afslører</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>` : '';
+    const scandal = rev && q.headline && ans.length ? `<div class="plate scandal"><span class="stamp">${esc(q.headline)}</span><span class="label">Stjernerne afslører</span><span class="ans">${letters([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>` : '';
     if (scandal) { slot.innerHTML = scandal; if (fx) { sfx.drum(10); setTimeout(sfx.horn, 600); setTimeout(() => { confetti.at(slot.querySelector('.plate'), 120); $('#qv')?.classList.add('shake'); }, 250); } return; }
     if (q.type === 'choice') {
       slot.innerHTML = rev && !ans.length ? `<div class="plate unknown"><span class="label">Facit</span><span class="extra">Quizmasteren afgør svaret</span></div>` : rev && q.revealText ? `<div class="plate"><span class="extra">${esc(q.revealText)}</span></div>` : '';
@@ -400,7 +429,7 @@
     }
     if (!rev) { slot.innerHTML = q.type === 'text' ? `<span class="chip hint in" style="--i:4">${esc(q.hint || 'Skriv jeres svar ned')}</span>` : ''; return; }
     slot.innerHTML = ans.length
-      ? q.rich ? `<div class="plate rich"><span class="stamp">$$$</span><span class="label">Det er selvfølgelig</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>` : `<div class="plate">${heart('ph')}<span class="label">Svaret er</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>`
+      ? q.rich ? `<div class="plate rich"><span class="stamp">$$$</span><span class="label">Det er selvfølgelig</span><span class="ans">${letters([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>` : `<div class="plate">${heart('ph')}<span class="label">Svaret er</span><span class="ans">${letters([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>`
       : `<div class="plate unknown"><span class="label">Facit</span><span class="extra">Quizmasteren afgør svaret</span></div>`;
     if (fx && ans.length) setTimeout(() => confetti.at(slot.querySelector('.plate'), 80), 250);
   }
@@ -416,15 +445,20 @@
     if (q.type === 'lie') $('#qv')?.classList.toggle('rev', on);
     else fillSlot(on);
     if (on) {
-      sfx.reveal();
+      flash(); sfx.reveal();
       if (q.type === 'choice' && answers(q).length) setTimeout(() => confetti.at($('.opt.yes'), 70), 300);
       if (q.type === 'lie') setTimeout(() => confetti.at($('.card.liar'), 70), 400);
     }
     drawTimer(); drawBar(); save();
   }
+  function flash() {
+    const f = document.createElement('div'); f.className = 'flash'; stage.appendChild(f);
+    tone(2400, .03, 'square', .05); tone(900, .06, 'triangle', .05, .03);
+    setTimeout(() => f.remove(), 900);
+  }
   function openMystery() {
     const q = cur().q; state.mys[qkey(q)] = true; save();
-    sfx.reveal(); render();
+    flash(); sfx.reveal(); render();
   }
 
   /* =========================================================
@@ -481,13 +515,13 @@
     let n = 3;
     (function tick() {
       if (!$('#fin')) return;
-      if (n > 0) { fin.innerHTML = `<div class="count">${n}</div>`; sfx.drum(12); n--; setTimeout(tick, 850); return; }
+      if (n > 0) { fin.innerHTML = `<div class="beams" aria-hidden="true"><i></i><i></i></div><div class="count">${n}</div>`; sfx.drum(12); n--; setTimeout(tick, 850); return; }
       const top = rk[0]?.score ?? 0, win = rk.filter(e => e.score === top);
       const names = win.map(e => e.name).join(' & ') || '–';
       const members = win.filter(e => !e.solo).map(e => e.members.join(', ')).join(' · ');
       const max = Math.max(1, top);
-      fin.innerHTML = `${frames([1, 6, 2, 9])}
-        ${heart('crown', '')}
+      fin.innerHTML = `<div class="beams" aria-hidden="true"><i></i><i></i></div>${frames([1, 6, 2, 9])}
+        ${star('crown', '', 'gGoldFlat')}
         <div class="kick">${win.length > 1 ? 'Årets vindere' : 'Årets vinder'}</div>
         <h2 class="winner" style="--fs:${Math.round(Math.min(140, 2200 / Math.max(1, names.length)))}px">${esc(names)}</h2>
         ${members ? `<div class="members">${esc(members)}</div>` : ''}

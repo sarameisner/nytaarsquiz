@@ -500,3 +500,197 @@ em { font-style: italic; }
 .lay-b.gallery .shot img { padding: 8px 8px 12px; }
 .lay-b.gallery.choice .opts { grid-template-columns: repeat(5, 1fr); gap: 14px; }
 .lay-b.gallery.choice .opt { font-size: 24px; padding-left: 20px; padding-right: 14px; }
+/* 2× point-mærket ved spørgsmål med billeder i bredden: under timeren, så det ikke dækker titlen */
+.dbl:has(~ .q.lay-b) { left: auto; right: 120px; top: 215px; }
+
+/* =========================================================
+   VISUELT LØFT – Vi Unge 00'er × moderne editorial
+   Diskrete håndtegnede detaljer, stickers, blitz og awards
+   ========================================================= */
+
+/* ---- highlighter på et nøgleord i titlen ---- */
+.qt mark.hl { color: inherit; background: none; position: relative; z-index: 0; white-space: nowrap; }
+.qt mark.hl::before { content: ""; position: absolute; z-index: -1; left: -.08em; right: -.1em; bottom: .06em; height: .42em; border-radius: .2em .5em .3em .6em; background: var(--hlc, #ffd3ea); transform: skewX(-8deg) rotate(-1deg); transform-origin: left center; animation: hlDraw .7s .55s var(--ease) both; opacity: .9; }
+.qt mark.hl.c0 { --hlc: #ffd3ea; }
+.qt mark.hl.c1 { --hlc: #e9ff9e; }
+.qt mark.hl.c2 { --hlc: #cdeffd; }
+.r-cosmic .qt mark.hl::before { --hlc: #e3d9ff; }
+.look-rich .qt mark.hl::before { --hlc: #f6e2a6; }
+@keyframes hlDraw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---- håndtegnet pil ---- */
+.dz { position: absolute; pointer-events: none; z-index: 4; }
+.dz.arrow { width: 150px; height: 84px; top: 560px; }
+.dz.arrow path { fill: none; stroke: var(--cherry); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .9s .7s var(--ease) forwards; }
+.dz.arrow.l { left: 870px; transform: scaleX(-1) rotate(-8deg); }
+.dz.arrow.r { right: 870px; transform: rotate(-8deg); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ---- holografiske stjerner (horoskop) ---- */
+.lay-c .star.holo { position: absolute; z-index: 1; pointer-events: none; filter: drop-shadow(0 8px 14px rgba(108, 79, 209, .25)); animation: pop .7s var(--spring) both, bob 4s ease-in-out infinite; }
+.lay-c .star.holo.h1 { width: 74px; height: 74px; left: 1040px; top: 175px; --r: 12deg; animation-delay: .5s, 1.2s; }
+.lay-c .star.holo.h2 { width: 40px; height: 40px; left: 1110px; top: 245px; --r: -10deg; animation-delay: .7s, 0s; }
+
+/* ---- spejlvendt komposition ---- */
+.lay-a.flip .media { left: auto; right: var(--m); top: 200px; }
+.lay-a.flip .media .shot { justify-content: flex-end; }
+.lay-a.flip .side { left: var(--m); right: 1060px; }
+.lay-a.flip .slot .plate { --r: 1.5deg; }
+
+/* ---- stickers på billeder ---- */
+.shot .pin { position: absolute; z-index: 3; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; opacity: 0; transform: rotate(var(--r, 10deg)); --r: 10deg; box-shadow: inset 0 3px 0 rgba(255,255,255,.55), inset 0 -6px 12px rgba(0,0,0,.14), 0 12px 24px rgba(42,21,38,.22); }
+.shot .pin.on { animation: pop .6s .65s var(--spring) both; }
+.shot .pin svg { width: 46px; height: 46px; }
+.shot .pin::after { content: ""; position: absolute; left: 20%; top: 9%; width: 42%; height: 24%; border-radius: 50%; background: rgba(255,255,255,.55); filter: blur(1px); transform: rotate(-20deg); }
+.pin-insta { background: radial-gradient(circle at 30% 110%, #ffd776 0%, #f76b3e 30%, #e6307a 58%, #8f3ad6 100%); }
+.pin-fb { background: linear-gradient(160deg, #6fb2ff, #1d6ee8); }
+.pin-snap { background: #fffc00; box-shadow: inset 0 3px 0 rgba(255,255,255,.7), inset 0 -6px 10px rgba(150,140,0,.25), 0 0 0 4px #fff, 0 12px 24px rgba(42,21,38,.2) !important; }
+.pin-rich { background: radial-gradient(circle at 35% 30%, #fff6d6, #f3c969 40%, #b7832a 85%); font: italic 400 58px/1 var(--serif); color: #5a3a06; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.pin-holo { width: 84px !important; height: 84px !important; border-radius: 0 !important; box-shadow: none !important; background: none; filter: drop-shadow(0 10px 14px rgba(108,79,209,.3)); }
+.pin-holo svg { width: 84px !important; height: 84px !important; }
+.pin-holo::after { display: none; }
+
+/* tape i hver sin farve */
+.look-insta .shot .tape { background: linear-gradient(90deg, rgba(255,215,118,.85), rgba(230,48,122,.75), rgba(143,58,214,.75)); }
+.look-fb .shot .tape { background: rgba(120, 175, 255, .7); }
+.look-snap .shot .tape { background: rgba(255, 252, 0, .85); }
+.look-rich .shot .tape { background: linear-gradient(90deg, #f6e2a6, #d9ae55, #fff1c4); }
+
+/* Snapchat: gul ramme-kant som en story */
+.look-snap .shot img:not(.orig) { box-shadow: 0 0 0 6px #fffc00, 0 18px 40px rgba(42, 21, 38, .18); }
+.look-snap .kick { color: #9a8f00; }
+/* Instagram: fin gradient-kant */
+.look-insta .shot img:not(.orig) { box-shadow: 0 1px 0 rgba(42,21,38,.06), 0 18px 40px rgba(42,21,38,.16), 0 0 0 3px rgba(230, 48, 122, .18); }
+/* Rich guy: guldglimt der glider over rammen */
+.look-rich .shot { overflow: visible; }
+.look-rich .shot img:not(.orig) { box-shadow: 0 0 0 5px #f1d28a, 0 0 0 7px #b7832a, 0 24px 50px rgba(120, 80, 10, .25); }
+
+/* ---- afsløring: kamerablitz, fremkaldelse, bogstaver ---- */
+.flash { position: absolute; inset: 0; z-index: 60; pointer-events: none; background: radial-gradient(circle at 50% 45%, #fff 0%, #fff 45%, rgba(255,250,245,.92) 100%); animation: flash .8s ease-out forwards; }
+@keyframes flash { 0% { opacity: 0; } 8% { opacity: .95; } 100% { opacity: 0; } }
+.rev .shot img:not(.orig) { animation: develop 1.1s ease-out both; }
+@keyframes develop { 0% { filter: brightness(2.2) saturate(0) contrast(.7); scale: 1.03; } 60% { filter: brightness(1.05) saturate(1.15); } 100% { filter: none; scale: 1; } }
+.plate .ans .w { display: inline-block; white-space: nowrap; }
+.plate .ans i { display: inline-block; font-style: inherit; animation: ltr .55s calc(.2s + var(--k) * .028s) var(--spring) both; }
+@keyframes ltr { from { opacity: 0; transform: translateY(.45em) rotate(10deg) scale(.8); } }
+
+/* håndtegnet cirkel om det rigtige svar */
+.opt .circ { position: absolute; left: -16px; right: -16px; top: -14px; bottom: -14px; width: calc(100% + 32px); height: calc(100% + 28px); pointer-events: none; overflow: visible; }
+.opt .circ { display: none; }
+.rev .opt .circ { display: block; }
+.opt .circ path { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.rev .opt .circ path { animation: draw .8s .35s var(--ease) forwards; }
+.r-cosmic .opt .circ path { stroke: var(--lav-deep); }
+
+/* ---- Folkets dom: spotlights ---- */
+.vote .spot::before, .vote .spot::after { content: ""; position: absolute; top: -120px; width: 520px; height: 1300px; background: linear-gradient(180deg, rgba(255, 210, 225, .16), rgba(255, 210, 225, 0) 75%); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); transform-origin: 50% 0; mix-blend-mode: screen; pointer-events: none; }
+.vote .spot::before { left: 300px; animation: sweep 7s ease-in-out infinite alternate; }
+.vote .spot::after { right: 300px; animation: sweep 8s ease-in-out infinite alternate-reverse; }
+@keyframes sweep { from { transform: rotate(14deg); } to { transform: rotate(-14deg); } }
+
+/* ---- glossy Y2K quizmaster-knapper ---- */
+#bar .j { height: 50px; border-width: 1px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 62%, #fff) 0%, var(--bg) 48%, color-mix(in srgb, var(--bg) 84%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -3px 6px rgba(0,0,0,.12), 0 6px 14px color-mix(in srgb, var(--bg) 35%, transparent), 0 1px 2px rgba(42,21,38,.12); }
+#bar .j::before { left: 10%; right: 10%; top: 2px; height: 46%; background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.08)); }
+#bar .j.icon { width: 50px; }
+#bar .j.ghost { background: linear-gradient(180deg, #fff 0%, #f7f1ec 55%, #ebe2db 100%); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 6px rgba(42,21,38,.06), 0 4px 10px rgba(42,21,38,.08); }
+#stage.dom #bar .j.ghost, #stage.award #bar .j.ghost { background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); --fg: #fff; --bd: rgba(255,255,255,.25); }
+#stage.dom #bar .j::before { display: block; opacity: .5; }
+#bar .tray { padding: 8px 10px; background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.5)); box-shadow: inset 0 1px 0 #fff, 0 10px 34px rgba(42,21,38,.14); }
+
+/* ---- finale: awardshow ---- */
+#stage.award #bg { background: radial-gradient(120% 90% at 50% 0%, #4a1230 0%, #24091a 55%, #14050e 100%); }
+#stage.award #bg::before { background: radial-gradient(40% 30% at 50% 100%, rgba(232, 23, 63, .35), transparent 70%); }
+#stage.award #bg::after { opacity: .12; }
+#stage.award #bar .tray { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
+#stage.award #bar .sep { background: rgba(255,255,255,.2); }
+#stage.award #bar .j.ink { --bg: #fff; --fg: var(--ink); --bd: #fff; }
+.fin { color: #fbf1e4; }
+.fin > .kick { color: #f3c969; }
+.fin h2 { font-size: 150px; color: #fbf1e4; text-shadow: 0 6px 40px rgba(0,0,0,.4); }
+.fin h2 em { background: linear-gradient(100deg, #fff6d6 0%, #f3c969 30%, #b7832a 55%, #ffe7a3 75%, #c99536 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+.fin .beams { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.fin .beams i { position: absolute; top: -80px; width: 640px; height: 1300px; background: linear-gradient(180deg, rgba(255, 236, 190, .2), rgba(255, 236, 190, 0) 72%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); transform-origin: 50% 0; mix-blend-mode: screen; }
+.fin .beams i:first-child { left: 220px; animation: sweep 6s ease-in-out infinite alternate; }
+.fin .beams i:last-child { right: 220px; animation: sweep 7s ease-in-out infinite alternate-reverse; }
+.fin > :not(.beams):not(.frame) { position: relative; z-index: 2; }
+.fin .frame { z-index: 1; filter: saturate(.9) brightness(.92); }
+.fin .count { background: linear-gradient(160deg, #fff6d6 10%, #f3c969 45%, #a87422 80%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 20px 50px rgba(243, 201, 105, .35)); }
+.fin .crown { width: 130px; height: 130px; filter: drop-shadow(0 14px 30px rgba(243, 201, 105, .45)); --r: 0deg; animation: pop .6s var(--spring) both, spin 14s linear infinite; }
+.fin .winner { background: linear-gradient(100deg, #fff6d6 0%, #f3c969 25%, #b7832a 50%, #ffe7a3 70%, #c99536 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .1em; animation: slam .6s .15s var(--spring) both, shimmer 3.5s 1s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.fin .members { color: rgba(251, 241, 228, .75); }
+.fin .pts { background: linear-gradient(180deg, #fff1c4, #f3c969 55%, #c99536); color: #4a2d00; box-shadow: inset 0 1px 0 #fff, 0 8px 20px rgba(243, 201, 105, .3); }
+.podium > div { color: #fbf1e4; }
+.podium i { border-radius: 14px 14px 0 0; color: #3a2400; box-shadow: inset 0 2px 0 rgba(255,255,255,.7), inset 0 -20px 30px rgba(0,0,0,.12); }
+.podium > div:nth-child(2) i { background: linear-gradient(180deg, #fff6d6, #f3c969 40%, #b7832a); }
+.podium > div:nth-child(1) i { background: linear-gradient(180deg, #ffffff, #d9dbe6 40%, #9da1bb); }
+.podium > div:nth-child(3) i { background: linear-gradient(180deg, #ffe2c7, #d99a66 45%, #9c5a2b); }
+
+/* =========================================================
+   AUTENTISK FINISH – mindre glans, mere papir, pen og tusch
+   ========================================================= */
+/* stickers: flade, udklippede med hvid kant */
+.shot .pin { width: 78px; height: 78px; box-shadow: 0 0 0 5px #fff, 0 6px 14px rgba(42,21,38,.18) !important; --r: 8deg; }
+.shot .pin::after { display: none; }
+.shot .pin svg { width: 38px; height: 38px; }
+.pin-insta { background: #ff4f7b; }
+.pin-fb { background: #3b82f6; }
+.pin-snap { background: #fff200; }
+.pin-rich { background: #d8b46a; color: #3e2a05; font-size: 48px; text-shadow: none; }
+.pin-holo { width: 64px !important; height: 64px !important; filter: drop-shadow(0 0 0 #fff) drop-shadow(0 4px 8px rgba(42,21,38,.15)); }
+.pin-holo svg { width: 64px !important; height: 64px !important; }
+
+/* tape: almindelig washi i flade farver med flossede kanter */
+.shot .tape, .frame::before { clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 100% 0, 96% 12%, 100% 22%, 96% 34%, 100% 48%, 96% 60%, 100% 74%, 96% 88%, 100% 100%, 0 100%, 4% 86%, 0 72%, 4% 58%, 0 44%, 4% 30%, 0 18%); border: 0 !important; box-shadow: none; }
+.look-insta .shot .tape { background: rgba(255, 170, 200, .8); }
+.look-fb .shot .tape { background: rgba(160, 200, 255, .75); }
+.look-snap .shot .tape { background: rgba(255, 242, 0, .7); }
+.look-rich .shot .tape { background: rgba(225, 196, 130, .8); }
+
+/* billedkanter: diskrete i stedet for glød */
+.look-snap .shot img:not(.orig) { box-shadow: 0 0 0 4px #fff200, 0 14px 30px rgba(42,21,38,.14); }
+.look-insta .shot img:not(.orig) { box-shadow: 0 1px 0 rgba(42,21,38,.06), 0 18px 40px rgba(42,21,38,.16); }
+.look-rich .shot img:not(.orig) { box-shadow: 0 0 0 3px #d8b46a, 0 18px 40px rgba(42,21,38,.16); }
+
+/* highlighter: tusch der lægger sig i papiret */
+.qt mark.hl::before { mix-blend-mode: multiply; opacity: .75; height: .38em; bottom: .08em; border-radius: 3px 10px 4px 14px / 8px 4px 10px 4px; transform: skewX(-12deg) rotate(-1.5deg); animation-duration: .45s; }
+.qt mark.hl.c0 { --hlc: #ffb3d1; }
+.qt mark.hl.c1 { --hlc: #dff57a; }
+.qt mark.hl.c2 { --hlc: #a9e1f7; }
+
+/* pen-streger i blæk i stedet for rød neon */
+.dz.arrow path { stroke: var(--ink); stroke-width: 3; opacity: .85; }
+.opt .circ path { stroke-width: 2.2; opacity: .9; }
+
+/* stjerner i horoskopet: flade, små */
+.lay-c .star.holo { filter: none; animation: pop .6s var(--spring) both; opacity: .85; }
+.lay-c .star.holo.h1 { width: 46px; height: 46px; }
+.lay-c .star.holo.h2 { width: 26px; height: 26px; left: 1100px; top: 230px; }
+
+/* spotlights: blødere og roligere */
+.vote .spot::before, .vote .spot::after { background: linear-gradient(180deg, rgba(255, 220, 230, .08), rgba(255, 220, 230, 0) 70%); animation-duration: 14s; }
+.fin .beams i { background: linear-gradient(180deg, rgba(255, 236, 200, .08), rgba(255, 236, 200, 0) 70%); animation-duration: 16s; }
+
+/* knapper: let glans, ikke plastik */
+#bar .j { height: 48px; background: var(--bg); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.08), 0 2px 6px rgba(42,21,38,.1); }
+#bar .j::before { height: 38%; background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0)); }
+#bar .j.icon { width: 48px; }
+#bar .j.ghost { background: #fff; box-shadow: inset 0 -2px 0 rgba(42,21,38,.05), 0 2px 6px rgba(42,21,38,.08); }
+#stage.dom #bar .j.ghost, #stage.award #bar .j.ghost { background: rgba(255,255,255,.1); }
+#bar .tray { background: rgba(255,255,255,.7); box-shadow: 0 8px 26px rgba(42,21,38,.1); }
+
+/* finale: elegant gallaaften – flad guld, ingen glimmer-gradienter */
+#stage.award #bg { background: #2a0d1d; }
+#stage.award #bg::before { background: radial-gradient(60% 45% at 50% 0%, rgba(255, 220, 200, .1), transparent 70%); }
+.fin h2 em, .fin .count, .fin .winner { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #d8b46a; filter: none; text-shadow: none; }
+.fin .winner { color: #fbf1e4; animation: slam .6s .15s var(--spring) both; }
+.fin > .kick { color: #d8b46a; }
+.fin .crown { width: 84px; height: 84px; filter: none; animation: pop .6s var(--spring) both; }
+.fin .pts { background: #d8b46a; color: #2a0d1d; box-shadow: none; }
+.podium i { box-shadow: none; border-radius: 6px 6px 0 0; }
+.podium > div:nth-child(2) i { background: #d8b46a; }
+.podium > div:nth-child(1) i { background: #cfd1db; }
+.podium > div:nth-child(3) i { background: #c98f62; }
+.fin .frame { filter: none; }
