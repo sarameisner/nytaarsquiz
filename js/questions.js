@@ -119,7 +119,7 @@ window.QUIZ = {
     { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem ville blive cancelled efter ét afsnit af sin egen podcast?" },
     {
       round: "cosmic", type: "choice", time: 30,
-      question: "Hvis vi byttede lidt rundt på kæresterne og lod stjernerne bestemme, hvem ville så være et godt romantisk match?",
+      question: "Hvis vi byttede rundt på kæresterne og lod stjernetegnene bestemme, hvem ville så være det bedste romantiske match?",
       options: ["Holger og Mille", "Helene og Carl", "Anna og Mikkel", "Sara og Oliver"],
       answer: "Sara og Oliver",
       headline: "CHOK!",
@@ -134,14 +134,16 @@ window.QUIZ = {
       images: ["img/i1-tegneserie-1.jpg", "img/i1-tegneserie-2.jpg"]
     },
     {
-      round: "stalking", type: "text", time: 30,
+      round: "stalking", type: "choice", time: 30,
       question: "Om 10 år i 2036 – hvor mange år har efterskolepigerne så kendt hinanden?",
+      options: ["10 år", "11 år", "12 år", "13 år"],
       images: ["img/q-pigerne-1.jpg", "img/q-pigerne-2.jpg", "img/q-pigerne-3.jpg"],
-      answer: "21 år"
+      answer: "12 år"
     },
     {
-      round: "cosmic", type: "text", time: 30,
-      question: "Hvilke to personer glemmer måske, hvad de spiste til aftensmad i går, men kan huske præcis, hvad du sagde under et skænderi i 2018?",
+      round: "cosmic", type: "choice", time: 30,
+      options: ["Sara og Mikkel", "Anna og Holger", "Cecilie og Oliver", "Helene og Mille"],
+      question: "Hvilke to personer glemmer ifølge deres stjernetegn, hvad de spiste i går – men husker præcis, hvad du sagde under et skænderi i 2018?",
       answer: "Anna og Holger",
       headline: "AFSLØRET!",
       revealText: "De er skorpioner, og skorpionen glemmer aldrig noget. Hvert eneste skænderi siden 2018 ligger gemt i deres hemmelige arkiv."
@@ -156,7 +158,7 @@ window.QUIZ = {
     { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem ville bruge længst tid på at fortælle en historie uden en pointe?" },
     {
       round: "cosmic", type: "choice", time: 30,
-      question: "Hvilket af aftenens par behøver ifølge astrologien mindst hjælp fra en parterapeut?",
+      question: "Hvilket af aftenens par behøver ifølge deres stjernetegn mindst hjælp fra en parterapeut?",
       options: ["Sara og Carl", "Anna og Oliver", "Helene og Mikkel", "Cecilie og Holger"],
       answer: "Anna og Oliver",
       headline: "EKSKLUSIVT",
@@ -177,20 +179,23 @@ window.QUIZ = {
       answer: "Tiki"
     },
     {
-      round: "guess", type: "text", time: 30,
+      round: "guess", type: "choice", time: 30,
       question: "Hvor mange år er Carl ældre end Holger?",
+      options: ["1 år", "2 år", "3 år", "4 år"],
       images: ["img/q-carl-holger.jpg"],
       answer: "3 år"
     },
     {
-      round: "cosmic", type: "text", time: 30,
-      question: "Hvem har altid ret – indtil de googler det?",
+      round: "cosmic", type: "choice", time: 30,
+      options: ["Carl", "Cecilie", "Mikkel", "Helene"],
+      question: "Hvem har ifølge sit stjernetegn altid ret – indtil de googler det?",
       answer: "Mikkel",
       headline: "INDRØMMET!",
       revealText: "Vædderen er impulsiv og konkurrenceminded. Han har altid ret – lige indtil nogen finder telefonen frem."
     },
     {
-      round: "cosmic", type: "text", time: 30,
+      round: "cosmic", type: "choice", time: 30,
+      options: ["Holger og Helene", "Carl og Anna", "Mille og Oliver", "Sara og Cecilie"],
       question: "Hvilke to personer er ægte cosmic twins – med samme stjernetegn og fødselsdag?",
       answer: "Mille og Oliver",
       headline: "TILFÆLDE?",

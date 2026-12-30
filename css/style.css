@@ -477,3 +477,9 @@ em { font-style: italic; }
 .breaking .how em { font-style: normal; font-weight: 700; color: #fff35c; }
 .breaking.intro .sub { animation: rise .5s .8s both, throbx 1.4s 1.3s ease-in-out infinite; }
 @keyframes throbx { 50% { opacity: .45; } }
+.zodiac { font: 400 38px/1 var(--text); letter-spacing: .35em; color: var(--lav-deep); opacity: .7; }
+/* Horoskopkortet vises under spørgsmålet til venstre, så det ikke dækker svarmulighederne */
+.lay-c .opts ~ .slot:has(.scandal) { left: -1100px; right: auto; width: 1000px; top: auto; bottom: -10px; justify-content: flex-start; }
+.lay-c .opts ~ .slot .plate.scandal { max-width: 940px; padding: 36px 44px 34px; }
+.lay-c .opts ~ .slot .plate.scandal .ans { font-size: 64px; }
+.lay-c .opts ~ .slot .plate.scandal .extra { font-size: 24px; }

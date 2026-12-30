@@ -208,7 +208,7 @@
       if (layout === 'b') return `${head(s)}${timerHtml}
         <section class="q lay-b r-${q.round || ''} ${q.rich ? 'r-rich' : ''} ${q.type === 'choice' ? 'choice' : ''} ${rev}" id="qv"><div class="top">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2></div><div class="media">${media}</div>${q.type === 'choice' ? `<div class="side">${optHtml}</div>` : ''}${slot}</section>`;
       return `${head(s)}${timerHtml}
-        <section class="q lay-c r-${q.round || ''} ${q.type === 'choice' ? 'choice' : 'write'} ${rev}" id="qv"><div class="top">${kick(s, q.round === 'cosmic' ? 'Spørgsmål ' + s.n + ' · Kærlighedshoroskop' : '')}<h2 class="qt in ${q.question.length > 85 ? 'long' : ''}">${esc(q.question)}</h2></div><div class="side">${q.audio ? media : ''}${after}</div></section>`;
+        <section class="q lay-c r-${q.round || ''} ${q.type === 'choice' ? 'choice' : 'write'} ${rev}" id="qv"><div class="top">${kick(s, q.round === 'cosmic' ? 'Spørgsmål ' + s.n + ' · Horoskop – svaret står i stjernetegnene' : '')}<h2 class="qt in ${q.question.length > 85 ? 'long' : ''}">${esc(q.question)}</h2>${q.round === 'cosmic' ? '<div class="zodiac in" style="--i:3" aria-hidden="true">♈︎ ♉︎ ♊︎ ♋︎ ♌︎ ♍︎ ♎︎ ♏︎ ♐︎ ♑︎ ♒︎ ♓︎</div>' : ''}</div><div class="side">${q.audio ? media : ''}${after}</div></section>`;
     },
 
     inter: s => {
