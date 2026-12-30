@@ -149,7 +149,7 @@
      ========================================================= */
   const views = {
     start: () => `<section class="start">
-        <div class="issue in"><span>Nr. 1</span><span>Nytår 2026</span><span>Kun for venner</span></div>
+        <div class="issue in"><span>Nr. 1</span><span>Nytår 2026</span></div>
         <div class="left">
           <h1 class="masthead popin">Nytårs<em>quiz</em></h1>
           <p class="coverline in" style="--i:2">${ital(Q.title)}</p>
@@ -209,7 +209,7 @@
       if (layout === 'b') return `${head(s)}${timerHtml}
         <section class="q lay-b r-${q.round || ''} ${q.type === 'choice' ? 'choice' : ''} ${rev}" id="qv"><div class="top">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2></div><div class="media">${media}</div>${q.type === 'choice' ? `<div class="side">${optHtml}</div>` : ''}${slot}</section>`;
       return `${head(s)}${timerHtml}
-        <section class="q lay-c r-${q.round || ''} ${q.type === 'choice' ? 'choice' : 'write'} ${rev}" id="qv"><div class="top">${kick(s, q.round === 'cosmic' ? 'Kærlighedshoroskop · ' + s.n + '/' + s.of : '')}<h2 class="qt in ${q.question.length > 85 ? 'long' : ''}">${esc(q.question)}</h2></div><div class="side">${q.audio ? media : ''}${after}</div></section>`;
+        <section class="q lay-c r-${q.round || ''} ${q.type === 'choice' ? 'choice' : 'write'} ${rev}" id="qv"><div class="top">${kick(s, q.round === 'cosmic' ? 'Kærlighedshoroskop' : '')}<h2 class="qt in ${q.question.length > 85 ? 'long' : ''}">${esc(q.question)}</h2></div><div class="side">${q.audio ? media : ''}${after}</div></section>`;
     },
 
     inter: s => {
@@ -269,7 +269,8 @@
         : `${B('timer', timerLabel(), 'pink')}<span class="sep"></span>${B('doom', voteSel.size ? `Giv ${pen} point (${voteSel.size})` : 'Vælg flest stemmer', 'cherry', { dis: !voteSel.size })}<span class="sep"></span>${next}`;
     } else if (s.kind === 'final') mid = B('winner', winnerShown ? 'Afslør igen' : 'Afslør vinderen', 'cherry');
     else mid = next;
-    bar.innerHTML = `<div class="tray">${back}${mid}<span class="sep"></span>${board}</div>`;
+    const home = first ? '' : B('home', '⌂ Forside', 'ghost', { title: 'Til forsiden (Home)' }) + '<span class="sep"></span>';
+    bar.innerHTML = `<div class="tray">${home}${back}${mid}<span class="sep"></span>${board}</div>`;
   }
 
   /* =========================================================
@@ -287,6 +288,18 @@
     if (s.kind === 'vote') { voteSel = new Set(state.ml[qkey(s.q)] || []); setTimer(s.q.time ?? 5); }
     placeTape(); drawBar(); save();
   }
+  // Billeder: hent alle på forhånd, og prøv igen hvis en fil ikke kunne læses i første forsøg
+  const allImgs = [...new Set([...(Q.photos || []), ...Q.questions.flatMap(q => [].concat(q.images || q.image || []))])];
+  allImgs.forEach(src => { const im = new Image(); im.decoding = 'async'; im.src = src; });
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    const n = +(img.dataset.retry || 0);
+    if (n >= 6) return;
+    img.dataset.retry = n + 1;
+    const base = img.getAttribute('src').split('?')[0];
+    setTimeout(() => { img.src = base + '?r=' + Date.now(); }, 400 * (n + 1));
+  }, true);
   function placeTape() {
     $$('.shot img').forEach(img => { const t = img.nextElementSibling; if (!t) return; const f = () => { t.style.top = (img.offsetTop - 14) + 'px'; t.style.left = (img.offsetLeft + img.offsetWidth / 2) + 'px'; t.style.opacity = 1; }; img.complete && img.naturalWidth ? f() : img.addEventListener('load', f, { once: true }); });
   }
@@ -530,7 +543,7 @@
   }
 
   const acts = {
-    next: () => go(state.slide + 1), prev: () => go(state.slide - 1),
+    next: () => go(state.slide + 1), prev: () => go(state.slide - 1), home: () => go(0),
     timer: toggleTimer, plus: () => addTime(5), minus: () => addTime(-5),
     reveal, mystery: openMystery, doom, undo, winner: revealWinner, play,
     closedoom: () => stage.querySelector('.doom')?.remove(),
@@ -559,7 +572,7 @@
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'Escape') { stage.querySelector('.doom')?.remove(); return closeOv(); }
     if (e.key === 'h' || e.key === 'H') return bar.classList.toggle('off');
-    const map = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', ' ': 'timer', r: 'reveal', R: 'reveal', g: 'award', G: 'award', s: 'board', S: 'board', f: 'full', F: 'full', '+': 'plus', '-': 'minus' };
+    const map = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', Home: 'home', ' ': 'timer', r: 'reveal', R: 'reveal', g: 'award', G: 'award', s: 'board', S: 'board', f: 'full', F: 'full', '+': 'plus', '-': 'minus' };
     if (e.key === 'm' || e.key === 'M') { sound = !sound; return toast(sound ? 'Lyd til' : 'Lyd fra'); }
     const act = map[e.key]; if (!act) return;
     e.preventDefault();
@@ -573,6 +586,7 @@
   const saved = load();
   state = Object.assign(fresh(), saved && typeof saved === 'object' ? saved : {});
   if (!(state.slide >= 0 && state.slide < slides.length)) state.slide = 0;
+  if (!Array.isArray(state.teams) || !state.teams.length) { const f = fresh(); state.teams = f.teams; state.teamOf = Object.assign(f.teamOf, state.teamOf || {}); }
   fit();
   (document.fonts?.ready || Promise.resolve()).then(() => render());
 })();

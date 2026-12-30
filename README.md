@@ -26,6 +26,7 @@ Point kan ikke gives to gange: et hold er enten valgt eller ikke valgt på hvert
 | Tast | Handling |
 |---|---|
 | → / ← | Næste / forrige |
+| Home | Til forsiden |
 | Mellemrum | Start / pause tid |
 | + / − | 5 sekunder mere / mindre |
 | R | Afslør svar · vis mystery-spørgsmål · giv minuspoint i Folkets dom |

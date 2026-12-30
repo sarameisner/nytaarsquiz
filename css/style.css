@@ -123,7 +123,6 @@ em { font-style: italic; }
 /* ---------- forside: magasincover ---------- */
 .start { position: absolute; inset: 0; }
 .start .issue { position: absolute; left: var(--m); right: var(--m); top: 50px; display: flex; gap: 40px; padding-bottom: 16px; border-bottom: 1.5px solid var(--ink); font: 700 17px/1 var(--text); letter-spacing: .22em; text-transform: uppercase; }
-.start .issue span:last-child { margin-left: auto; color: var(--cherry); }
 .start .left { position: absolute; left: var(--m); top: 120px; width: 960px; bottom: 120px; display: flex; flex-direction: column; justify-content: center; }
 .start .masthead { margin: 0 0 0 -8px; font: 400 236px/.86 var(--serif); letter-spacing: -.035em; color: var(--cherry); }
 .start .masthead em { color: var(--ink); }
@@ -246,7 +245,6 @@ em { font-style: italic; }
 
 /* rundevarianter */
 .r-stalking .shot img { --pad: 14px; }
-.r-stalking .kick::after { content: "· gammelt opslag"; color: var(--ink-2); letter-spacing: .18em; }
 .r-guess .kick { color: var(--lav-deep); }
 .r-cosmic .kick, .r-cosmic .opt .let { color: var(--lav-deep); }
 .r-cosmic .qt { color: #2b1a55; }

@@ -16,7 +16,7 @@ window.QUIZ = {
 
   // Hold. Tom liste = alle spiller hver for sig. Holdene kan også laves og ændres på siden under "Hold".
   // Eksempel: teams: [{ name: "Hold Glitter", members: ["Sara", "Oliver"] }, ...]
-  teams: [],
+  teams: [{ name: "Hold 1", members: [] }, { name: "Hold 2", members: [] }, { name: "Hold 3", members: [] }],
 
   // Billeder til pynt på startskærmen og i finalen
   photos: [
@@ -37,8 +37,7 @@ window.QUIZ = {
     { id: "guess", name: "Gæt personen", tagline: "Hvem af jer er det her?" },
     { id: "dom", name: "Folkets dom", tagline: "Most Likely To", style: "dom",
       rules: ["Læs spørgsmålet", "Nedtælling", "PEG NU!", "Flest stemmer = −1 point til holdet"] },
-    { id: "cosmic", name: "Cosmic Confessions", tagline: "Stjernerne afslører os", style: "cosmic",
-      rules: ["Ren magasinastrologi", "Kun for sjov", "Stjernerne har altid ret"] },
+    { id: "cosmic", name: "Cosmic Confessions", tagline: "Stjernerne afslører os", style: "cosmic" },
     { id: "bonus", name: "Bonus", tagline: "Dobbeltpoint på spil" }
   ],
 
@@ -66,7 +65,7 @@ window.QUIZ = {
     /* ---------- DIGITAL STALKING ---------- */
     {
       round: "stalking", type: "text",
-      question: "Hvem af os lagde dette billede på Instagram sommeren 2015, inden vi startede på efterskole?",
+      question: "Hvem af os lagde dette billede på Instagram sommeren 2015?",
       answer: "Sara", time: 30,
       images: ["img/q1-sushi-2015.jpg"]
     },
@@ -108,13 +107,8 @@ window.QUIZ = {
 
     /* ---------- FOLKETS DOM ---------- */
     { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem bliver fuldest i aften?" },
-    { round: "dom", type: "vote", target: "pair", time: 5, question: "Hvilket par ville komme hjem fra en ferie med en fælles tatovering?" },
-    { round: "dom", type: "vote", target: "pair", time: 5, question: "Hvilket par ville have størst chance for at ende i et realityprogram?" },
     { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem ville blive cancelled efter ét afsnit af sin egen podcast?" },
     { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem ville bruge længst tid på at fortælle en historie uden en pointe?" },
-    { round: "dom", type: "vote", target: "pair", time: 5, question: "Hvilket par ville blive uvenner først i et escape room?" },
-    { round: "dom", type: "vote", target: "pair", time: 5, question: "Hvilket par ville klare sig dårligst i Luksusfælden?" },
-    { round: "dom", type: "vote", target: "pair", time: 5, question: "Hvilket par ville have den mest kaotiske bryllupsfest?" },
     { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem bliver mest fornærmet over resultatet af denne runde?" },
 
     /* ---------- COSMIC CONFESSIONS ----------
@@ -122,7 +116,7 @@ window.QUIZ = {
     {
       round: "cosmic", type: "choice", time: 30,
       question: "Hvis vi byttede lidt rundt på kæresterne og lod stjernerne bestemme, hvem ville så være et godt romantisk match?",
-      options: ["Sara og Mikkel", "Sara og Oliver", "Cecilie og Holger", "Helene og Carl"],
+      options: ["Holger og Mille", "Helene og Carl", "Anna og Mikkel", "Sara og Oliver"],
       answer: "Sara og Oliver",
       headline: "CHOK!",
       revealText: "Stjernerne har talt, og det er Sara og Oliver! Ingen så det komme. Er nytårsaftenen ved at blive årets største kærlighedsskandale?"
@@ -135,22 +129,23 @@ window.QUIZ = {
       revealText: "De er skorpioner, og skorpionen glemmer aldrig noget. Hvert eneste skænderi siden 2018 ligger gemt i deres hemmelige arkiv."
     },
     {
-      round: "cosmic", type: "text", time: 30,
+      round: "cosmic", type: "choice", time: 30,
       question: "Hvilket af aftenens par behøver ifølge astrologien mindst hjælp fra en parterapeut?",
+      options: ["Sara og Carl", "Anna og Oliver", "Helene og Mikkel", "Cecilie og Holger"],
       answer: "Anna og Oliver",
       headline: "EKSKLUSIVT",
       revealText: "Begge stjernetegn hører til vandelementet. Ifølge stjernerne kan parterapeuten roligt tage fri i 2027."
     },
     {
       round: "cosmic", type: "text", time: 30,
-      question: "Hvem er ifølge sit stjernetegn typen, der først efter en længere diskussion finder ud af, at de faktisk tog fejl?",
+      question: "Hvem har altid ret – indtil de googler det?",
       answer: "Mikkel",
       headline: "INDRØMMET!",
-      revealText: "Vædderen er impulsiv og konkurrenceminded. Han diskuterer i tre timer og opdager først til allersidst, at han tog fejl."
+      revealText: "Vædderen er impulsiv og konkurrenceminded. Han har altid ret – lige indtil nogen finder telefonen frem."
     },
     {
       round: "cosmic", type: "text", time: 30,
-      question: "Hvilke to personer er astrologiske tvillinger og kunne i princippet læse det samme kærlighedshoroskop hver eneste dag?",
+      question: "Hvilke to personer er ægte cosmic twins – med samme stjernetegn og fødselsdag?",
       answer: "Mille og Oliver",
       headline: "TILFÆLDE?",
       revealText: "Begge er fisk og har fødselsdag samme dag. Samme kærlighedshoroskop hver eneste dag. Stjernerne siger: Det er skæbnen."
