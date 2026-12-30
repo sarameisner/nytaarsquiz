@@ -397,7 +397,7 @@
       slot.innerHTML = rev && !ans.length ? `<div class="plate unknown"><span class="label">Facit</span><span class="extra">Quizmasteren afgør svaret</span></div>` : rev && q.revealText ? `<div class="plate"><span class="extra">${esc(q.revealText)}</span></div>` : '';
       return;
     }
-    if (!rev) { slot.innerHTML = q.type === 'text' ? '<span class="chip hint in" style="--i:4">Skriv jeres svar ned</span>' : ''; return; }
+    if (!rev) { slot.innerHTML = q.type === 'text' ? `<span class="chip hint in" style="--i:4">${esc(q.hint || 'Skriv jeres svar ned')}</span>` : ''; return; }
     slot.innerHTML = ans.length
       ? q.rich ? `<div class="plate rich"><span class="stamp">$$$</span><span class="label">Det er selvfølgelig</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>` : `<div class="plate">${heart('ph')}<span class="label">Svaret er</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>`
       : `<div class="plate unknown"><span class="label">Facit</span><span class="extra">Quizmasteren afgør svaret</span></div>`;

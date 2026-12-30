@@ -77,7 +77,7 @@ window.QUIZ = {
       round: "stalking", type: "choice",
       question: "Hvem af os lagde dette billede på Instagram sommeren 2015?",
       options: ["Cecilie", "Sara", "Anna", "Mille"],
-      answer: "Sara", time: 30,
+      answer: "Sara", time: 20,
       images: ["img/q1-sushi-2015.jpg"]
     },
     {
@@ -91,7 +91,7 @@ window.QUIZ = {
       round: "guess", type: "choice",
       question: "Hvis tatovering er dette?",
       options: ["Oliver", "Holger", "Mikkel", "Carl"],
-      answer: "Carl", time: 30,
+      answer: "Carl", time: 20,
       images: ["img/q4-tatovering.jpg"]
     },
     { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem bliver fuldest i aften?" },
@@ -99,15 +99,23 @@ window.QUIZ = {
       round: "guess", type: "choice",
       question: "Hvem er det her som baby?",
       options: ["Helene", "Cecilie", "Anna", "Mille"],
-      answer: "Anna", time: 30,
+      answer: "Anna", time: 20,
       images: ["img/q5-baby.jpg"]
     },
     {
       round: "stalking", type: "choice",
       question: "Hvem af os har ikke et Instagram-opslag med Balto?",
       options: ["Anna", "Helene", "Mille", "Sara"],
-      answer: "Sara", time: 45,
+      answer: "Sara", time: 30,
       images: ["img/q3-balto-1.jpg", "img/q3-balto-2.jpg", "img/q3-balto-3.jpg"]
+    },
+    {
+      round: "cosmic", type: "choice", time: 30,
+      options: ["Holger", "Helene", "Sara", "Oliver"],
+      question: "Hvem ville ifølge sit stjernetegn overanalysere et punktum i en sms?",
+      answer: "Helene",
+      headline: "AFSLØRET!",
+      revealText: "Helene er Krebs. Krebsen læser mellem linjerne – også når der ikke står noget mellem dem."
     },
     {
       round: "guess", rich: true, type: "choice", time: 20,
@@ -115,6 +123,13 @@ window.QUIZ = {
       options: ["Carl", "Holger", "Oliver", "Mikkel"],
       images: ["img/r1-skjult.jpg"], revealImages: ["img/r1-original.jpg"],
       answer: "Holger"
+    },
+    {
+      round: "guess", type: "choice", time: 20,
+      question: "Hvem er dette?",
+      options: ["Anna", "Cecilie", "Mille", "Sara"],
+      images: ["img/q-mille-snap.png"],
+      answer: "Mille"
     },
     { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem ville blive cancelled efter ét afsnit af sin egen podcast?" },
     {
@@ -126,11 +141,19 @@ window.QUIZ = {
       revealText: "Stjernerne har talt, og det er Sara og Oliver! Ingen så det komme. Er nytårsaftenen ved at blive årets største kærlighedsskandale?"
     },
     {
+      round: "guess", type: "choice", time: 20,
+      question: "Hvilke andre lande har Carl “boet” i?",
+      options: ["Australien", "USA", "Norge", "Spanien"],
+      images: ["img/q-carl-boet.jpg"],
+      answer: "USA",
+      revealText: "Han var på udveksling i USA."
+    },
+    {
       round: "stalking", type: "choice",
       question: "Hvad hedder Mikkel på Instagram?",
       options: ["vivmik", "plastikbukser", "mikse123", "mikkelvive"],
       answer: "plastikbukser",
-      time: 20,
+      time: 30,
       images: ["img/i1-tegneserie-1.jpg", "img/i1-tegneserie-2.jpg"], comic: true
     },
     {
@@ -166,20 +189,34 @@ window.QUIZ = {
     },
     {
       round: "stalking", type: "choice", time: 30,
+      question: "Hvor mange videregående uddannelser har vi til sammen? (bachelor, kandidat osv.)",
+      options: ["2", "5", "8", "11"],
+      images: ["img/q-uddannelser-1.jpg", "img/q-uddannelser-2.jpg"],
+      answer: "2"
+    },
+    {
+      round: "stalking", type: "choice", time: 20,
       question: "Hvad hedder Cecilie til efternavn?",
       images: ["img/c-kasket.jpg", "img/c-hue.jpg", "img/c-sixpence.jpg", "img/c-hat.jpg"],
       options: ["Kasket", "Hue", "Sixpence", "Hat"],
       answer: "Hat"
     },
     {
-      round: "stalking", type: "choice", time: 30,
+      round: "guess", type: "choice", time: 20,
+      question: "Hvem er det her?",
+      options: ["Helene", "Cecilie", "Anna", "Sara"],
+      images: ["img/q-hvem-er-det.jpg"],
+      answer: "Sara"
+    },
+    {
+      round: "stalking", type: "choice", time: 20,
       question: "Hvad hed Annas hund?",
       images: ["img/q-anna-hund.jpg"],
       options: ["Tiki", "Cookie", "Walter", "Herman"],
       answer: "Tiki"
     },
     {
-      round: "guess", type: "choice", time: 30,
+      round: "guess", type: "choice", time: 20,
       question: "Hvor mange år er Carl ældre end Holger?",
       options: ["1 år", "2 år", "3 år", "4 år"],
       images: ["img/q-carl-holger.jpg"],
@@ -192,6 +229,21 @@ window.QUIZ = {
       answer: "Mikkel",
       headline: "INDRØMMET!",
       revealText: "Vædderen er impulsiv og konkurrenceminded. Han har altid ret – lige indtil nogen finder telefonen frem."
+    },
+    {
+      round: "stalking", type: "choice", time: 20,
+      question: "Hvem har delt dette på sin Facebook?",
+      options: ["Oliver", "Mille", "Holger", "Helene"],
+      images: ["img/q-mille-facebook.jpg"],
+      answer: "Mille"
+    },
+    {
+      round: "stalking", type: "text", time: 30,
+      question: "Hvad studerer Helene lige nu?",
+      hint: "Ingen svarmuligheder! Skriv jeres svar ned",
+      images: ["img/q-helene-studie.jpg"],
+      answer: "Bæredygtigt byggeri",
+      revealText: "Hun tager en kandidat og skal være bæredygtighedskonsulent inden for bygning."
     },
     {
       round: "cosmic", type: "choice", time: 30,
