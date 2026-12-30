@@ -159,9 +159,9 @@ window.QUIZ = {
     {
       round: "stalking", type: "choice", time: 30,
       question: "Om 10 år i 2036 – hvor mange år har efterskolepigerne så kendt hinanden?",
-      options: ["10 år", "11 år", "12 år", "13 år"],
+      options: ["19 år", "20 år", "21 år", "22 år"],
       images: ["img/q-pigerne-1.jpg", "img/q-pigerne-2.jpg", "img/q-pigerne-3.jpg"],
-      answer: "12 år"
+      answer: "21 år"
     },
     {
       round: "cosmic", type: "choice", time: 30,
