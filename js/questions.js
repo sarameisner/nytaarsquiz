@@ -25,6 +25,9 @@ window.QUIZ = {
   ],
 
   // Billeder til pynt i runde-introer og i finalen
+  // Billeder i finalen: de første 4 før afsløringen, de næste 4 når vinderen vises
+  finalePhotos: ["img/q-uddannelser-1.jpg", "img/foto-02.jpg", "img/q-kaerester-2.jpg", "img/forside-7.jpg",
+                 "img/forside-1.jpg", "img/forside-3.jpg", "img/q-kaerester-1.jpg", "img/q-kaerester-5.jpg"],
   photos: [
     "img/foto-01.jpg", "img/foto-02.jpg", "img/foto-03.jpg", "img/foto-04.jpg",
     "img/foto-05.jpg", "img/foto-06.jpg", "img/foto-07.jpg", "img/foto-08.jpg",
@@ -128,7 +131,7 @@ window.QUIZ = {
       round: "guess", type: "choice", time: 20,
       question: "Hvem er dette?", look: "snap",
       options: ["Anna", "Cecilie", "Mille", "Sara"],
-      images: ["img/q-mille-snap.png"],
+      images: ["img/q-mille-snap.png"], revealImages: ["img/q-mille-snap-original.jpg"],
       answer: "Mille"
     },
     { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem ville blive cancelled efter ét afsnit af sin egen podcast?" },

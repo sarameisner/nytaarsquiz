@@ -153,6 +153,7 @@
      BYGGEKLODSER
      ========================================================= */
   const photo = i => (Q.photos || [])[i % Math.max(1, (Q.photos || []).length)];
+  const finFrames = start => { const f = Q.finalePhotos || []; return f.length ? f.slice(start, start + 4).map((src, j) => `<div class="frame f${j + 1} popin" style="--i:${j + 2}"><img src="${esc(src)}" alt="" decoding="async"></div>`).join('') : frames(start ? [3, 5, 8, 11] : [1, 6, 2, 9]); };
   const frames = idx => (Q.photos || []).length ? idx.map((i, j) => `<div class="frame f${j + 1} popin" style="--i:${j + 2}"><img src="${esc(photo(i))}" alt="" decoding="async"></div>`).join('') : '';
   const timerHtml = `<div class="timer" id="timer"><svg viewBox="0 0 164 164"><circle class="bg" cx="82" cy="82" r="66"/><circle class="fg" id="ring" cx="82" cy="82" r="66" pathLength="1"/></svg><div class="num" id="num"></div></div>`;
   const answers = q => [].concat(q.answer ?? []).map(norm).filter(Boolean);
@@ -259,7 +260,7 @@
     },
 
     final: () => `<section class="fin" id="fin">
-        ${frames([1, 6, 2, 9])}
+        ${finFrames(0)}
         <div class="beams" aria-hidden="true"><i></i><i></i></div>
         <div class="kick in">Nytårsquizzens awards · Pointene er talt op</div>
         <h2 class="in" style="--i:1">Og vinderen <em>er …</em></h2>
@@ -313,7 +314,7 @@
     placeTape(); drawBar(); save();
   }
   // Billeder: hent alle på forhånd, og prøv igen hvis en fil ikke kunne læses i første forsøg
-  const allImgs = [...new Set([...(Q.photos || []), ...Q.questions.flatMap(q => [].concat(q.images || q.image || []))])];
+  const allImgs = [...new Set([...(Q.photos || []), ...(Q.finalePhotos || []), ...Q.questions.flatMap(q => [].concat(q.images || q.image || []))])];
   allImgs.forEach(src => { const im = new Image(); im.decoding = 'async'; im.src = src; });
   document.addEventListener('error', e => {
     const img = e.target;
@@ -520,7 +521,7 @@
       const names = win.map(e => e.name).join(' & ') || '–';
       const members = win.filter(e => !e.solo).map(e => e.members.join(', ')).join(' · ');
       const max = Math.max(1, top);
-      fin.innerHTML = `<div class="beams" aria-hidden="true"><i></i><i></i></div>${frames([1, 6, 2, 9])}
+      fin.innerHTML = `<div class="beams" aria-hidden="true"><i></i><i></i></div>${finFrames(4)}
         ${star('crown', '', 'gGoldFlat')}
         <div class="kick">${win.length > 1 ? 'Årets vindere' : 'Årets vinder'}</div>
         <h2 class="winner" style="--fs:${Math.round(Math.min(140, 2200 / Math.max(1, names.length)))}px">${esc(names)}</h2>
