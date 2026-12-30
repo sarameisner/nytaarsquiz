@@ -9,10 +9,10 @@ window.QUIZ = {
   kicker: "Nytårsquiz 2026",
 
   // Alle deltagere
-  players: ["Sara", "Carl", "Anna", "Oliver", "Helene", "Mikkel", "Mille", "Holger", "Cecilie"],
+  players: ["Carl", "Anna", "Oliver", "Helene", "Mikkel", "Mille", "Holger", "Cecilie"],
 
   // Par – bruges i Folkets dom, når et spørgsmål har target: "pair"
-  pairs: [["Sara", "Carl"], ["Anna", "Oliver"], ["Helene", "Mikkel"], ["Cecilie", "Holger"]],
+  pairs: [["Anna", "Oliver"], ["Helene", "Mikkel"], ["Cecilie", "Holger"]],
 
   // Hold. Tom liste = alle spiller hver for sig. Holdene kan også laves og ændres på siden under "Hold".
   // Eksempel: teams: [{ name: "Hold Glitter", members: ["Sara", "Oliver"] }, ...]
@@ -190,7 +190,7 @@ window.QUIZ = {
     {
       round: "stalking", type: "choice", time: 30,
       question: "Hvor mange videregående uddannelser har vi til sammen? (bachelor, kandidat osv.)",
-      options: ["2", "5", "8", "11"],
+      options: ["2", "3", "4", "5"],
       images: ["img/q-uddannelser-1.jpg", "img/q-uddannelser-2.jpg"],
       answer: "2"
     },

@@ -310,7 +310,7 @@
     busy = true; overlay.innerHTML = ''; stage.querySelector('.doom')?.remove();
     stopTimer(); sfx.whoosh();
     wipe.classList.remove('run'); void wipe.offsetWidth; wipe.classList.add('run');
-    setTimeout(() => { state.slide = i; const ns = slides[i]; if (ns.q) delete state.rev[qkey(ns.q)]; render(); if (Q.flat && slides[i].kind === 'vote' && i > (state.lastBreak ?? -1)) breaking(i); }, 280);
+    setTimeout(() => { state.slide = i; const ns = slides[i]; if (ns.q) { delete state.rev[qkey(ns.q)]; delete state.mys[qkey(ns.q)]; } render(); if (Q.flat && slides[i].kind === 'vote' && i > (state.lastBreak ?? -1)) breaking(i); }, 280);
     setTimeout(() => { busy = false; }, 560);
   }
   // En lille, uventet afbrydelse før hver bonus med Folkets dom
@@ -574,7 +574,7 @@
     resetall: () => {
       if (!resetArm) { resetArm = true; return teamsPanel(); }
       const f = fresh(); Object.assign(state, { teams: f.teams, teamOf: f.teamOf, awards: {}, ml: {}, adjust: {}, rev: {}, mys: {}, lastBreak: -1 });
-      resetArm = false; save(); teamsPanel(); toast('Hold og point er nulstillet');
+      resetArm = false; save(); teamsPanel(); toast('Hold og point er nulstillet'); go(0);
     },
     reset: () => { if (!resetArm) { resetArm = true; return board(false); } state.awards = {}; state.ml = {}; state.adjust = {}; state.rev = {}; state.mys = {}; resetArm = false; save(); board(false); toast('Alle point er nulstillet'); }
   };
@@ -610,7 +610,7 @@
   const saved = load();
   state = Object.assign(fresh(), saved && typeof saved === 'object' ? saved : {});
   if (!(state.slide >= 0 && state.slide < slides.length)) state.slide = 0;
-  state.rev = {}; // svar er altid skjult, når siden åbnes
+  state.rev = {}; state.mys = {}; // svar og mystery-spørgsmål er altid skjult, når siden åbnes
   if (!Array.isArray(state.teams) || !state.teams.length) { const f = fresh(); state.teams = f.teams; state.teamOf = Object.assign(f.teamOf, state.teamOf || {}); }
   fit();
   (document.fonts?.ready || Promise.resolve()).then(() => render());
