@@ -25,6 +25,9 @@ window.QUIZ = {
     "img/foto-09.jpg", "img/foto-10.jpg", "img/foto-11.jpg", "img/foto-12.jpg"
   ],
 
+  // true = én samlet quiz uden runde-introer og kategorier
+  flat: true,
+
   // Standardtid i sekunder
   defaultTime: 30,
 
@@ -34,11 +37,10 @@ window.QUIZ = {
      style: "dom" giver Folkets dom-udseendet                        */
   rounds: [
     { id: "stalking", name: "Digital stalking", tagline: "Gamle opslag, billeder og kommentarer" },
-    { id: "guess", name: "Gæt personen", tagline: "Hvem af jer er det her?" },
+    { id: "guess", name: "Hvem er denne person?" },
     { id: "dom", name: "Folkets dom", tagline: "Most Likely To", style: "dom",
       rules: ["Læs spørgsmålet", "Nedtælling", "PEG NU!", "Flest stemmer = −1 point til holdet"] },
     { id: "cosmic", name: "Cosmic Confessions", tagline: "Stjernerne afslører os", style: "cosmic" },
-    { id: "rich", name: "Who's that rich boy?", tagline: "Drengene i deres Old Money-æra", style: "rich" },
     { id: "bonus", name: "Bonus", tagline: "Dobbeltpoint på spil" }
   ],
 
@@ -63,7 +65,8 @@ window.QUIZ = {
 
      Spørgsmålene vises i rækkefølgen herunder.                        */
   questions: [
-    /* ---------- DIGITAL STALKING ---------- */
+    /* Rækkefølgen her er rækkefølgen i quizzen.
+       round styrer kun udseendet: "dom" = Folkets dom (bonus), "cosmic" = kærlighedshoroskop, rich: true = Old Money-look */
     {
       round: "stalking", type: "text",
       question: "Hvem af os lagde dette billede på Instagram sommeren 2015?",
@@ -77,27 +80,12 @@ window.QUIZ = {
       images: ["img/q2-billedtekst.jpg"]
     },
     {
-      round: "stalking", type: "text",
-      question: "Hvem af os har ikke et Instagram-opslag med Balto?",
-      answer: "Sara", time: 45,
-      images: ["img/q3-balto-1.jpg", "img/q3-balto-2.jpg", "img/q3-balto-3.jpg"]
-    },
-    {
-      round: "stalking", type: "choice",
-      question: "Hvad hedder Mikkel på Instagram?",
-      options: ["vivmik", "plastikbukser", "mikse123", "mikkelvive"],
-      answer: "plastikbukser",
-      time: 20,
-      images: ["img/i1-tegneserie-1.jpg", "img/i1-tegneserie-2.jpg"]
-    },
-
-    /* ---------- GÆT PERSONEN ---------- */
-    {
       round: "guess", type: "text",
       question: "Hvis tatovering er dette?",
       answer: "Carl", time: 30,
       images: ["img/q4-tatovering.jpg"]
     },
+    { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem bliver fuldest i aften?" },
     {
       round: "guess", type: "choice",
       question: "Hvem er det her som baby?",
@@ -105,15 +93,19 @@ window.QUIZ = {
       answer: "Anna", time: 30,
       images: ["img/q5-baby.jpg"]
     },
-
-    /* ---------- FOLKETS DOM ---------- */
-    { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem bliver fuldest i aften?" },
+    {
+      round: "stalking", type: "text",
+      question: "Hvem af os har ikke et Instagram-opslag med Balto?",
+      answer: "Sara", time: 45,
+      images: ["img/q3-balto-1.jpg", "img/q3-balto-2.jpg", "img/q3-balto-3.jpg"]
+    },
+    {
+      round: "guess", rich: true, type: "text", time: 20,
+      question: "Hvem er denne charmerende young rich guy?",
+      images: ["img/r1-skjult.jpg"], revealImages: ["img/r1-original.jpg"],
+      answer: "Holger"
+    },
     { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem ville blive cancelled efter ét afsnit af sin egen podcast?" },
-    { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem ville bruge længst tid på at fortælle en historie uden en pointe?" },
-    { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem bliver mest fornærmet over resultatet af denne runde?" },
-
-    /* ---------- COSMIC CONFESSIONS ----------
-       headline: overskrift på den dramatiske afsløring (sladderblad-stil) */
     {
       round: "cosmic", type: "choice", time: 30,
       question: "Hvis vi byttede lidt rundt på kæresterne og lod stjernerne bestemme, hvem ville så være et godt romantisk match?",
@@ -123,6 +115,14 @@ window.QUIZ = {
       revealText: "Stjernerne har talt, og det er Sara og Oliver! Ingen så det komme. Er nytårsaftenen ved at blive årets største kærlighedsskandale?"
     },
     {
+      round: "stalking", type: "choice",
+      question: "Hvad hedder Mikkel på Instagram?",
+      options: ["vivmik", "plastikbukser", "mikse123", "mikkelvive"],
+      answer: "plastikbukser",
+      time: 20,
+      images: ["img/i1-tegneserie-1.jpg", "img/i1-tegneserie-2.jpg"]
+    },
+    {
       round: "cosmic", type: "text", time: 30,
       question: "Hvilke to personer glemmer måske, hvad de spiste til aftensmad i går, men kan huske præcis, hvad du sagde under et skænderi i 2018?",
       answer: "Anna og Holger",
@@ -130,12 +130,26 @@ window.QUIZ = {
       revealText: "De er skorpioner, og skorpionen glemmer aldrig noget. Hvert eneste skænderi siden 2018 ligger gemt i deres hemmelige arkiv."
     },
     {
+      round: "guess", rich: true, type: "text", time: 20,
+      question: "Hvem er denne charmerende young rich guy?",
+      images: ["img/r2-skjult.jpg"], revealImages: ["img/r2-original.jpg"],
+      answer: "Oliver"
+    },
+    { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem ville bruge længst tid på at fortælle en historie uden en pointe?" },
+    {
       round: "cosmic", type: "choice", time: 30,
       question: "Hvilket af aftenens par behøver ifølge astrologien mindst hjælp fra en parterapeut?",
       options: ["Sara og Carl", "Anna og Oliver", "Helene og Mikkel", "Cecilie og Holger"],
       answer: "Anna og Oliver",
       headline: "EKSKLUSIVT",
       revealText: "Begge stjernetegn hører til vandelementet. Ifølge stjernerne kan parterapeuten roligt tage fri i 2027."
+    },
+    {
+      round: "stalking", type: "choice", time: 30,
+      question: "Hvad hedder Cecilie til efternavn?",
+      images: ["img/c-kasket.jpg", "img/c-hue.jpg", "img/c-sixpence.jpg", "img/c-hat.jpg"],
+      options: ["Kasket", "Hue", "Sixpence", "Hat"],
+      answer: "Hat"
     },
     {
       round: "cosmic", type: "text", time: 30,
@@ -151,23 +165,7 @@ window.QUIZ = {
       headline: "TILFÆLDE?",
       revealText: "Begge er fisk og har fødselsdag samme dag. Samme kærlighedshoroskop hver eneste dag. Stjernerne siger: Det er skæbnen."
     },
-
-    /* ---------- WHO'S THAT RICH BOY? ----------
-       images: billedet med skjult ansigt · revealImages: originalen, der vises ved afsløring */
-    {
-      round: "rich", type: "text", time: 20,
-      question: "Hvem er denne charmerende young rich guy?",
-      images: ["img/r1-skjult.jpg"], revealImages: ["img/r1-original.jpg"],
-      answer: "Holger"
-    },
-    {
-      round: "rich", type: "text", time: 20,
-      question: "Hvem er denne charmerende young rich guy?",
-      images: ["img/r2-skjult.jpg"], revealImages: ["img/r2-original.jpg"],
-      answer: "Oliver"
-    },
-
-    /* ---------- BONUS ---------- */
+    { round: "dom", type: "vote", target: "person", time: 5, question: "Hvem bliver mest fornærmet over resultatet af quizzen?" },
     {
       round: "bonus", type: "choice", double: true, mystery: true,
       question: "Hvem har tegnet Carls tatovering?",

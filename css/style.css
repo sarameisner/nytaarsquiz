@@ -440,3 +440,16 @@ em { font-style: italic; }
 .plate.rich .label { color: var(--ink); }
 .plate.rich .ans { font-style: italic; color: var(--cherry); }
 .plate.rich .stamp { position: absolute; top: -30px; right: -22px; padding: 10px 18px; font: italic 400 40px/1 var(--serif); color: #253800; background: var(--lime); border-radius: 999px; transform: rotate(10deg); --r: 10deg; box-shadow: 0 8px 18px rgba(60,90,0,.25); animation: slam .5s .25s var(--spring) both; }
+
+/* "Breaking"-afbrydelse før Folkets dom */
+.breaking { position: absolute; inset: 0; z-index: 55; display: grid; place-content: center; justify-items: center; gap: 22px; text-align: center; background: var(--cherry); color: #fff; cursor: pointer; overflow: hidden; animation: brkIn .45s var(--spring) both; }
+.breaking.out { animation: brkOut .4s ease-in both; }
+@keyframes brkIn { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes brkOut { to { opacity: 0; transform: scale(1.04); } }
+.breaking .tape { position: absolute; left: -40px; right: -40px; top: 120px; padding: 14px 0; background: #fff35c; color: var(--ink); font: 700 26px/1 var(--text); letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; transform: rotate(-3deg); }
+.breaking .tape:nth-child(1) { animation: tick 12s linear infinite; }
+.breaking .kick { color: #fff; }
+.breaking .kick::after { content: ""; width: 44px; height: 2px; background: currentColor; }
+.breaking .hd { font: 400 260px/.9 var(--serif); letter-spacing: -.03em; animation: slam .55s .15s var(--spring) both; }
+.breaking .hd em { color: #fff35c; }
+.breaking .sub { font: 700 22px/1 var(--text); letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.8); animation: rise .5s .5s both; }

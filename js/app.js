@@ -23,7 +23,7 @@
   const slides = [{ kind: 'start' }];
   let lastRound = null, roundNo = 0;
   (Q.questions || []).forEach(q => {
-    if (q.round && q.round !== lastRound && rounds[q.round]) {
+    if (!Q.flat && q.round && q.round !== lastRound && rounds[q.round]) {
       lastRound = q.round; roundNo++;
       slides.push({ kind: 'round', r: rounds[q.round], no: roundNo });
     }
@@ -32,7 +32,7 @@
   slides.push({ kind: 'final' });
   slides.forEach(s => {
     if (!s.q) return;
-    const same = Q.questions.filter(x => x.round === s.q.round && x.type !== 'interlude');
+    const same = Q.flat ? Q.questions.filter(x => x.type !== 'interlude' && (x.type === 'vote') === (s.q.type === 'vote')) : Q.questions.filter(x => x.round === s.q.round && x.type !== 'interlude');
     s.n = same.indexOf(s.q) + 1; s.of = same.length;
   });
 
@@ -138,7 +138,7 @@
   const shot = (src, i, n, orig) => { const r = `--r:${n > 1 ? [-2, 1.5, -1, 2][i % 4] : -1}deg`; return `<figure class="shot popin" style="--i:${i + 2}"><img src="${esc(src)}" alt="Billede ${i + 1}" data-zoom="${esc(src)}" style="${r}">${orig ? `<img class="orig" src="${esc(orig)}" alt="Original ${i + 1}" data-zoom="${esc(orig)}" style="${r}">` : ''}<i class="tape"></i></figure>`; };
   function head(s) {
     const r = s.q.round && rounds[s.q.round];
-    return `<header class="folio in"><span class="mast">Nytårsquiz <i>${esc((Q.kicker || '').replace(/\D+/g, '') || '')}</i></span>${r ? `<span class="sec">${esc(r.name)}</span>` : ''}<span class="pg">${s.n} <em>/ ${s.of}</em></span></header>${s.q.double ? '<span class="dbl">2× point</span>' : ''}`;
+    return `<header class="folio in"><span class="mast">Nytårsquiz <i>${esc((Q.kicker || '').replace(/\D+/g, '') || '')}</i></span>${r && !Q.flat ? `<span class="sec">${esc(r.name)}</span>` : ''}<span class="pg">${s.n} <em>/ ${s.of}</em></span></header>${s.q.double ? '<span class="dbl">2× point</span>' : ''}`;
   }
   const kick = (s, txt) => `<div class="kick in">${esc(txt || ('Spørgsmål ' + s.n))}</div>`;
   const ital = t => esc(t).replace(/\begentlig\b/i, m => `<em>${m}</em>`);
@@ -205,11 +205,11 @@
       else media = imgs.map((src, i) => shot(src, i, imgs.length, (q.revealImages || [])[i])).join('');
       const layout = (imgs.length === 1 && !q.video) ? 'a' : (imgs.length > 1 || q.video) ? 'b' : 'c';
       if (layout === 'a') return `${head(s)}${timerHtml}
-        <section class="q lay-a r-${q.round || ''} ${rev}" id="qv"><div class="media">${media}</div><div class="side">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2>${after}</div></section>`;
+        <section class="q lay-a r-${q.round || ''} ${q.rich ? 'r-rich' : ''} ${rev}" id="qv"><div class="media">${media}</div><div class="side">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2>${after}</div></section>`;
       if (layout === 'b') return `${head(s)}${timerHtml}
-        <section class="q lay-b r-${q.round || ''} ${q.type === 'choice' ? 'choice' : ''} ${rev}" id="qv"><div class="top">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2></div><div class="media">${media}</div>${q.type === 'choice' ? `<div class="side">${optHtml}</div>` : ''}${slot}</section>`;
+        <section class="q lay-b r-${q.round || ''} ${q.rich ? 'r-rich' : ''} ${q.type === 'choice' ? 'choice' : ''} ${rev}" id="qv"><div class="top">${kick(s)}<h2 class="qt in">${esc(q.question)}</h2></div><div class="media">${media}</div>${q.type === 'choice' ? `<div class="side">${optHtml}</div>` : ''}${slot}</section>`;
       return `${head(s)}${timerHtml}
-        <section class="q lay-c r-${q.round || ''} ${q.type === 'choice' ? 'choice' : 'write'} ${rev}" id="qv"><div class="top">${kick(s, q.round === 'cosmic' ? 'Kærlighedshoroskop' : '')}<h2 class="qt in ${q.question.length > 85 ? 'long' : ''}">${esc(q.question)}</h2></div><div class="side">${q.audio ? media : ''}${after}</div></section>`;
+        <section class="q lay-c r-${q.round || ''} ${q.type === 'choice' ? 'choice' : 'write'} ${rev}" id="qv"><div class="top">${kick(s, q.round === 'cosmic' ? 'Spørgsmål ' + s.n + ' · Kærlighedshoroskop' : '')}<h2 class="qt in ${q.question.length > 85 ? 'long' : ''}">${esc(q.question)}</h2></div><div class="side">${q.audio ? media : ''}${after}</div></section>`;
     },
 
     inter: s => {
@@ -226,8 +226,8 @@
       const targets = q.target === 'pair' ? (Q.pairs || []).map(p => p.join(' & ')) : Q.players;
       return `<section class="vote">
         <div class="spot"></div>
-        <header class="folio in"><span class="mast">Folkets <i>dom</i></span><span class="sec">${q.target === 'pair' ? 'Hvilket par' : 'Hvem'}</span><span class="pg">${s.n} <em>/ ${s.of}</em></span></header>
-        <div class="kick in">Sladder · Most likely to</div>
+        <header class="folio in"><span class="mast">Folkets <i>dom</i></span><span class="sec">Bonusrunde</span><span class="pg">${s.n} <em>/ ${s.of}</em></span></header>
+        <div class="kick in">Most likely to · Flest stemmer = −1 point til holdet</div>
         <h2 class="in" style="--i:1">${esc(q.question)}</h2>
         <div class="mid" id="mid">${done.length ? '<div class="peg">Peg nu!</div>' : timerHtml}</div>
         <div class="targets ${q.target === 'pair' ? 'pairs' : ''}">${targets.map((t, i) => {
@@ -282,7 +282,7 @@
     stopTimer(); confetti.stop(); winnerShown = false; voteSel = new Set();
     stage.classList.toggle('dom', s.kind === 'vote' || (s.kind === 'round' && s.r.style === 'dom'));
     const rid = s.r?.id || s.q?.round;
-    stage.classList.toggle('rich', (s.kind === 'round' && s.r.style === 'rich') || (s.kind === 'q' && (Q.rounds || []).some(r => r.id === rid && r.style === 'rich')));
+    stage.classList.toggle('rich', s.kind === 'q' && !!s.q.rich);
     stage.classList.toggle('cosmic', (s.kind === 'round' && s.r.style === 'cosmic') || (s.kind === 'q' && (Q.rounds || []).some(r => r.id === rid && r.style === 'cosmic')));
     screen.innerHTML = views[s.kind](s);
     if (s.kind === 'q' && !(s.q.mystery && !state.mys[qkey(s.q)])) { setTimer(s.q.time ?? Q.defaultTime ?? 30); fillSlot(false); }
@@ -310,8 +310,20 @@
     busy = true; overlay.innerHTML = ''; stage.querySelector('.doom')?.remove();
     stopTimer(); sfx.whoosh();
     wipe.classList.remove('run'); void wipe.offsetWidth; wipe.classList.add('run');
-    setTimeout(() => { state.slide = i; render(); }, 280);
+    setTimeout(() => { state.slide = i; render(); if (Q.flat && slides[i].kind === 'vote' && i > (state.lastBreak ?? -1)) breaking(i); }, 280);
     setTimeout(() => { busy = false; }, 560);
+  }
+  // En lille, uventet afbrydelse før hver bonus med Folkets dom
+  function breaking(i) {
+    state.lastBreak = i; save();
+    const b = document.createElement('div');
+    b.className = 'breaking';
+    b.innerHTML = '<div class="tape">Breaking · Breaking · Breaking · Breaking · Breaking · Breaking · Breaking · Breaking</div><div class="kick">Vi afbryder quizzen</div><div class="hd">Folkets <em>dom!</em></div><div class="sub">Bonusrunde · Most likely to</div>';
+    stage.appendChild(b);
+    sfx.drum?.(8); setTimeout(() => sfx.horn?.(), 500);
+    const off = () => { b.classList.add('out'); setTimeout(() => b.remove(), 400); };
+    b.addEventListener('click', off);
+    setTimeout(off, 2300);
   }
 
   /* =========================================================
@@ -384,7 +396,7 @@
     }
     if (!rev) { slot.innerHTML = q.type === 'text' ? '<span class="chip hint in" style="--i:4">Skriv jeres svar ned</span>' : ''; return; }
     slot.innerHTML = ans.length
-      ? q.round === 'rich' ? `<div class="plate rich"><span class="stamp">$$$</span><span class="label">Det er selvfølgelig</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>` : `<div class="plate">${heart('ph')}<span class="label">Svaret er</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>`
+      ? q.rich ? `<div class="plate rich"><span class="stamp">$$$</span><span class="label">Det er selvfølgelig</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>` : `<div class="plate">${heart('ph')}<span class="label">Svaret er</span><span class="ans">${esc([].concat(q.answer).join(' / '))}</span>${q.revealText ? `<span class="extra">${esc(q.revealText)}</span>` : ''}</div>`
       : `<div class="plate unknown"><span class="label">Facit</span><span class="extra">Quizmasteren afgør svaret</span></div>`;
     if (fx && ans.length) setTimeout(() => confetti.at(slot.querySelector('.plate'), 80), 250);
   }
