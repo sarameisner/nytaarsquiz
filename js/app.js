@@ -317,12 +317,16 @@
     state.lastBreak = i; save();
     const b = document.createElement('div');
     b.className = 'breaking';
-    b.innerHTML = '<div class="tape">Breaking · Breaking · Breaking · Breaking · Breaking · Breaking · Breaking · Breaking</div><div class="kick">Vi afbryder quizzen</div><div class="hd">Folkets <em>dom!</em></div><div class="sub">Bonusrunde · Most likely to</div>';
+    const first = i === slides.findIndex(x => x.kind === 'vote');
+    b.innerHTML = '<div class="tape">Breaking · Breaking · Breaking · Breaking · Breaking · Breaking · Breaking · Breaking</div><div class="kick">Vi afbryder quizzen</div><div class="hd">Folkets <em>dom!</em></div>'
+      + (first ? '<ol class="how"><li><b>1</b><span>Spørgsmålet læses op</span></li><li><b>2</b><span>Nedtællingen starter</span></li><li><b>3</b><span>Ved <em>Peg nu!</em> peger alle på én person</span></li><li><b>4</b><span>Den med flest stemmer giver <em>−1 point</em> til hele sit hold</span></li></ol><div class="sub">Klik for at fortsætte</div>' : '<div class="sub">Bonusrunde · Most likely to</div>');
+    if (first) b.classList.add('intro');
     stage.appendChild(b);
     sfx.drum?.(8); setTimeout(() => sfx.horn?.(), 500);
-    const off = () => { b.classList.add('out'); setTimeout(() => b.remove(), 400); };
+    const off = () => { if (!b.isConnected) return; document.removeEventListener('keydown', key, true); b.classList.add('out'); setTimeout(() => b.remove(), 400); };
+    const key = e => { e.preventDefault(); e.stopPropagation(); off(); };
     b.addEventListener('click', off);
-    setTimeout(off, 2300);
+    if (first) document.addEventListener('keydown', key, true); else setTimeout(off, 2300);
   }
 
   /* =========================================================

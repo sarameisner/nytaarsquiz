@@ -467,3 +467,13 @@ em { font-style: italic; }
 .start .c7 { left: 1400px; top: 790px; width: 380px; height: 214px; --r: 3deg; }
 .start .masthead { font-size: 196px; }
 .start .c8 { left: 1715px; top: 150px; width: 160px; height: 285px; }
+.lay-b.choice .media { top: 370px; }
+.breaking.intro { gap: 18px; }
+.breaking.intro .hd { font-size: 200px; }
+.breaking .how { list-style: none; margin: 20px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(4, 300px); gap: 24px; text-align: left; }
+.breaking .how li { display: grid; gap: 12px; align-content: start; padding: 24px 24px 28px; background: rgba(255,255,255,.12); border-top: 3px solid #fff35c; font: 500 26px/1.25 var(--text); animation: rise .5s both; }
+.breaking .how li:nth-child(2) { animation-delay: .1s; } .breaking .how li:nth-child(3) { animation-delay: .2s; } .breaking .how li:nth-child(4) { animation-delay: .3s; }
+.breaking .how b { font: italic 400 56px/1 var(--serif); color: #fff35c; }
+.breaking .how em { font-style: normal; font-weight: 700; color: #fff35c; }
+.breaking.intro .sub { animation: rise .5s .8s both, throbx 1.4s 1.3s ease-in-out infinite; }
+@keyframes throbx { 50% { opacity: .45; } }

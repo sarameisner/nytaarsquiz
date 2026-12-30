@@ -74,20 +74,23 @@ window.QUIZ = {
     /* Rækkefølgen her er rækkefølgen i quizzen.
        round styrer kun udseendet: "dom" = Folkets dom (bonus), "cosmic" = kærlighedshoroskop, rich: true = Old Money-look */
     {
-      round: "stalking", type: "text",
+      round: "stalking", type: "choice",
       question: "Hvem af os lagde dette billede på Instagram sommeren 2015?",
+      options: ["Cecilie", "Sara", "Anna", "Mille"],
       answer: "Sara", time: 30,
       images: ["img/q1-sushi-2015.jpg"]
     },
     {
-      round: "stalking", type: "text",
+      round: "stalking", type: "choice",
       question: "Hvem af os har lagt et Instagram-opslag op med denne billedtekst?",
+      options: ["Anna", "Mille", "Helene", "Cecilie"],
       answer: "Helene", time: 30,
       images: ["img/q2-billedtekst.jpg"]
     },
     {
-      round: "guess", type: "text",
+      round: "guess", type: "choice",
       question: "Hvis tatovering er dette?",
+      options: ["Oliver", "Holger", "Mikkel", "Carl"],
       answer: "Carl", time: 30,
       images: ["img/q4-tatovering.jpg"]
     },
@@ -95,19 +98,21 @@ window.QUIZ = {
     {
       round: "guess", type: "choice",
       question: "Hvem er det her som baby?",
-      options: ["Helene", "Cecilie", "Anna"],
+      options: ["Helene", "Cecilie", "Anna", "Mille"],
       answer: "Anna", time: 30,
       images: ["img/q5-baby.jpg"]
     },
     {
-      round: "stalking", type: "text",
+      round: "stalking", type: "choice",
       question: "Hvem af os har ikke et Instagram-opslag med Balto?",
+      options: ["Anna", "Helene", "Mille", "Sara"],
       answer: "Sara", time: 45,
       images: ["img/q3-balto-1.jpg", "img/q3-balto-2.jpg", "img/q3-balto-3.jpg"]
     },
     {
-      round: "guess", rich: true, type: "text", time: 20,
+      round: "guess", rich: true, type: "choice", time: 20,
       question: "Hvem er denne charmerende young rich guy?",
+      options: ["Carl", "Holger", "Oliver", "Mikkel"],
       images: ["img/r1-skjult.jpg"], revealImages: ["img/r1-original.jpg"],
       answer: "Holger"
     },
@@ -129,6 +134,12 @@ window.QUIZ = {
       images: ["img/i1-tegneserie-1.jpg", "img/i1-tegneserie-2.jpg"]
     },
     {
+      round: "stalking", type: "text", time: 30,
+      question: "Om 10 år i 2036 – hvor mange år har efterskolepigerne så kendt hinanden?",
+      images: ["img/q-pigerne-1.jpg", "img/q-pigerne-2.jpg", "img/q-pigerne-3.jpg"],
+      answer: "21 år"
+    },
+    {
       round: "cosmic", type: "text", time: 30,
       question: "Hvilke to personer glemmer måske, hvad de spiste til aftensmad i går, men kan huske præcis, hvad du sagde under et skænderi i 2018?",
       answer: "Anna og Holger",
@@ -136,8 +147,9 @@ window.QUIZ = {
       revealText: "De er skorpioner, og skorpionen glemmer aldrig noget. Hvert eneste skænderi siden 2018 ligger gemt i deres hemmelige arkiv."
     },
     {
-      round: "guess", rich: true, type: "text", time: 20,
+      round: "guess", rich: true, type: "choice", time: 20,
       question: "Hvem er denne charmerende young rich guy?",
+      options: ["Mikkel", "Carl", "Holger", "Oliver"],
       images: ["img/r2-skjult.jpg"], revealImages: ["img/r2-original.jpg"],
       answer: "Oliver"
     },
@@ -156,6 +168,19 @@ window.QUIZ = {
       images: ["img/c-kasket.jpg", "img/c-hue.jpg", "img/c-sixpence.jpg", "img/c-hat.jpg"],
       options: ["Kasket", "Hue", "Sixpence", "Hat"],
       answer: "Hat"
+    },
+    {
+      round: "stalking", type: "choice", time: 30,
+      question: "Hvad hed Annas hund?",
+      images: ["img/q-anna-hund.jpg"],
+      options: ["Tiki", "Cookie", "Walter", "Herman"],
+      answer: "Tiki"
+    },
+    {
+      round: "guess", type: "text", time: 30,
+      question: "Hvor mange år er Carl ældre end Holger?",
+      images: ["img/q-carl-holger.jpg"],
+      answer: "3 år"
     },
     {
       round: "cosmic", type: "text", time: 30,
