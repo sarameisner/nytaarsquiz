@@ -536,6 +536,8 @@
       <div class="teams-ed">
         <div><h3>Hold</h3><div class="tl">${state.teams.map(t => `<div><input value="${esc(t.name)}" data-tname="${t.id}" aria-label="Holdnavn" autocomplete="off"><button class="j ghost icon" data-tdel="${t.id}" aria-label="Slet ${esc(t.name)}">×</button></div>`).join('') || '<p class="note" style="margin:0">Ingen hold – alle spiller hver for sig.</p>'}</div>
           <div class="row">${B('addteam', '+ Nyt hold', 'pink')}</div>
+          <div class="row">${B('resetall', resetArm ? 'Sikker? Klik igen' : 'Start forfra', resetArm ? 'cherry' : 'ghost')}</div>
+          <p class="note" style="margin:10px 0 0">Start forfra nulstiller hold, holdnavne og alle point.</p>
           <p class="note">Point gives til holdene. Lav holdene, før quizzen går i gang.</p></div>
         <div><h3>Deltagere</h3><div class="pl">${Q.players.map(p => `<div><b>${esc(p)}</b><span class="opts2">${[{ id: '', name: 'Alene' }, ...state.teams].map(t => `<button class="j ${(state.teamOf[p] || '') === t.id || (!t.id && !teamExists(state.teamOf[p])) ? 'sel' : 'ghost'}" data-assign="${esc(p)}" data-team="${t.id}">${esc(t.name || 'Hold')}</button>`).join('')}</span></div>`).join('')}</div></div>
       </div>
@@ -564,6 +566,11 @@
     editboard: () => { editBoard = !editBoard; resetArm = false; board(false); },
     teams: teamsPanel, close: closeOv, full,
     addteam: () => { const id = 't' + Date.now().toString(36); state.teams.push({ id, name: 'Hold ' + (state.teams.length + 1) }); save(); teamsPanel(); $$('.tl input').pop()?.select(); },
+    resetall: () => {
+      if (!resetArm) { resetArm = true; return teamsPanel(); }
+      const f = fresh(); Object.assign(state, { teams: f.teams, teamOf: f.teamOf, awards: {}, ml: {}, adjust: {}, rev: {}, mys: {}, lastBreak: -1 });
+      resetArm = false; save(); teamsPanel(); toast('Hold og point er nulstillet');
+    },
     reset: () => { if (!resetArm) { resetArm = true; return board(false); } state.awards = {}; state.ml = {}; state.adjust = {}; state.rev = {}; state.mys = {}; resetArm = false; save(); board(false); toast('Alle point er nulstillet'); }
   };
 
